@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Emran Khammash — AI &amp; Automation Engineer (redesign preview)</title>
+  <meta name="description" content="Opening-section prototype for the Emran Khammash portfolio redesign. Local preview only." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#08090E" />
+  <link rel="preload" href="/fonts/outfit.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090E'/%3E%3Ccircle cx='23' cy='23' r='3.4' fill='%23F15B43'/%3E%3Cpath d='M8 9h10v3H11v3h6v3h-6v3h7v3H8z' fill='%23F5F2EE'/%3E%3C/svg%3E" />
+  <script>
+    /* Decide motion mode before first paint: reduced-motion (or ?static) gets the plain stacked layout. */
+    (function () {
+      var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var st = /[?&]static\b/.test(location.search);
+      document.documentElement.classList.add(rm || st ? 'rm' : 'anim');
+    })();
+  </script>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Brief personal-name intro. Clears itself; any key/click skips. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <span class="intro__word" id="introWord">Emran<i>.</i></span>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#home" data-nav="home" aria-label="Emran — home">Emran<i>.</i></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#capabilities" data-nav="capabilities">Capabilities</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#approach" data-nav="approach">Approach</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="pill nav__cta" href="#contact" data-nav="contact">Let’s talk</a>
+    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#capabilities" data-nav="capabilities">Capabilities</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#approach" data-nav="approach">Approach</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="pill" href="#contact" data-nav="contact">Let’s talk</a>
+  </div>
+
+  <main id="main">
+    <div class="stage" id="stage">
+      <div class="glow" id="glow" aria-hidden="true"><span class="glow__a" id="glowA"></span><span class="glow__b" id="glowB"></span></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <!-- Hero state -->
+      <section class="hero" id="home" aria-labelledby="heroTitle">
+        <div class="hero__portrait" id="portrait">
+          <figure class="frame">
+            <img id="portraitImg"
+                 src="/img/portrait-original-1122.webp"
+                 srcset="/img/portrait-original-720.webp 720w, /img/portrait-original-1122.webp 1122w"
+                 sizes="(max-width: 899px) 70vw, 36vw"
+                 width="1122" height="1402" decoding="async" fetchpriority="high"
+                 alt="Emran Khammash, AI and automation engineer" />
+          </figure>
+        </div>
+        <div class="hero__copy" id="heroCopy">
+          <p class="eyebrow"><span class="m"><span>Doha, Qatar</span></span></p>
+          <h1 id="heroTitle" class="display">
+            <span class="m"><span>Hi, I’m Emran<i>.</i></span></span>
+            <span class="m"><span class="accent">AI &amp; Automation</span></span>
+            <span class="m"><span class="accent">Engineer</span></span>
+          </h1>
+          <p class="lede m"><span>I build AI systems, automations, and web applications that make everyday work flow better.</span></p>
+          <div class="cta m"><span>
+            <a class="pill pill--solid" href="#work" data-nav="work">View my work</a>
+            <a class="pill" href="#contact" data-nav="contact">Let’s talk</a>
+          </span></div>
+        </div>
+        <a class="scrollcue" href="#about" data-nav="about" aria-label="Scroll to About"><span></span></a>
+      </section>
+
+      <!-- About state -->
+      <section class="about" id="about" aria-labelledby="aboutTitle">
+        <div class="about__card" id="aboutCard">
+          <figure class="frame"><img src="/img/portrait-original-720.webp" width="720" height="900" decoding="async" alt="" /></figure>
+                  </div>
+        <div class="about__copy" id="aboutCopy">
+          <p class="eyebrow">About me</p>
+          <h2 id="aboutTitle" class="display display--md">AI systems, built for <span class="accent">real work.</span></h2>
+          <p>I’m Emran Khammash, an AI &amp; Automation Engineer based in Doha. I design and build AI systems, intelligent agents, business automations, and full-stack web applications.</p>
+          <p>My work connects interfaces, services, and data into practical products, from bilingual websites to automated workflows. I take projects from understanding the problem through design, implementation, and testing, with a focus on clear decisions, intuitive experiences, and dependable systems.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Capabilities: glowing cards revealed along a dotted path -->
+    <section class="cap" id="capabilities" aria-labelledby="capTitle">
+      <div class="cap__stage" id="capStage">
+        <div class="cap__glow" aria-hidden="true"></div>
+        <div class="cap__head">
+          <p class="eyebrow">What I build</p>
+          <h2 id="capTitle" class="display display--md">Connected thinking.<br /><span class="accent">Useful systems.</span></h2>
+        </div>
+        <div class="cap__path" id="capPath">
+          <svg viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="capMask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1520" height="700">
+                <path id="capReveal" d="M -20 270 C 260 480 440 80 740 250 S 1180 500 1460 150" fill="none" stroke="#fff" stroke-width="60" />
+              </mask>
+            </defs>
+            <path class="cap__track" id="capTrack" d="M -20 270 C 260 480 440 80 740 250 S 1180 500 1460 150" />
+            <path class="cap__dots" d="M -20 270 C 260 480 440 80 740 250 S 1180 500 1460 150" mask="url(#capMask)" />
+            <circle class="cap__head-dot" id="capHeadDot" r="7" cx="-20" cy="270" />
+          </svg>
+          <ol class="cap__cards" id="capCards"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <div class="work__intro">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="workTitle" class="display display--md">Built around <span class="accent">real problems.</span></h2>
+        <p class="work__lede">Client work, personal products and open-source tools. The decisions behind the interface matter as much as the interface itself.</p>
+      </div>
+      <div class="show" id="show">
+        <div class="show__glow" id="showGlow" aria-hidden="true"></div>
+        <nav class="show__rail" id="showRail" aria-label="Featured projects"></nav>
+        <div class="show__scenes" id="showScenes"></div>
+      </div>
+      <div class="more" id="more">
+        <div class="more__head">
+          <h3 class="more__title">More selected work</h3>
+          <p>Smaller products and open-source tools, each with a full case study.</p>
+        </div>
+        <div class="more__grid" id="moreGrid"></div>
+      </div>
+      <div class="lab" id="lab">
+        <div class="lab__head">
+          <div>
+            <h3 class="more__title">Experiments &amp; studies</h3>
+            <p>Academic work, prototypes and personal tools, labelled by what they are. None is a client product.</p>
+          </div>
+          <div class="chips" id="labChips" role="group" aria-label="Filter experiments"></div>
+        </div>
+        <div class="lab__list" id="labList"></div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="approach" id="approach" aria-labelledby="approachTitle">
+      <div class="approach__head">
+        <p class="eyebrow">From question to working software</p>
+        <h2 id="approachTitle" class="display display--md">A clear path through <span class="accent">the complexity.</span></h2>
+      </div>
+      <div class="steps" id="steps">
+        <div class="steps__line" aria-hidden="true"><i id="stepsFill"></i></div>
+        <ol class="steps__list" id="stepsList"></ol>
+      </div>
+    </section>
+
+    <!-- Contact + footer -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="contactTitle" class="contact__lead">Have a product, workflow or idea that needs <span class="accent">careful engineering?</span></h2>
+      <p class="contact__text">Send a short note about what you are building and what makes it difficult. I read every message and reply from Doha.</p>
+      <div class="contact__actions">
+        <a class="pill pill--solid pill--lg" id="mailLink" href="mailto:emrankhammash@gmail.com?subject=Project%20conversation">Email Emran</a>
+        <button class="pill pill--lg" id="copyMail" type="button" aria-describedby="mailAddr">Copy email address</button>
+        <a class="pill pill--lg" href="https://github.com/Emrankh2018" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+      <p class="contact__addr"><span id="mailAddr">emrankhammash@gmail.com</span><span class="sr-only" role="status" id="copyStatus"></span></p>
+      <p class="contact__name" aria-hidden="true"><span class="m"><span>Emran</span></span><span class="m"><span>Khammash<i>.</i></span></span></p>
+      <footer class="foot">
+        <p>© 2026 Emran Khammash · Doha, Qatar</p>
+        <nav aria-label="Footer">
+          <a href="#about" data-nav="about">About</a>
+          <a href="#capabilities" data-nav="capabilities">Capabilities</a>
+          <a href="#work" data-nav="work">Work</a>
+          <a href="#approach" data-nav="approach">Approach</a>
+        </nav>
+        <button class="foot__top" type="button" data-nav="home">Back to top <span aria-hidden="true">↑</span></button>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
