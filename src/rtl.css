@@ -19,6 +19,17 @@ html[lang="ar"] { --font: "Outfit", "Noto Sans Arabic", system-ui, -apple-system
   transition: border-color .25s, box-shadow .25s;
 }
 .lang-switch:hover { border-color: var(--ember); box-shadow: 0 0 22px rgba(241, 91, 67, 0.35); }
+.case__actions { display: flex; align-items: center; gap: 12px; flex: none; }
+.case__lang { min-height: 44px; }
+@media (max-width: 899px) {
+  .case__actions { gap: 8px; margin-inline-start: auto; }
+  .case__lang { min-height: 44px; padding: 0 .85rem; }
+  /* title keeps a readable width; the language switch and Close drop to their own row when the bar is too narrow */
+  .case__bar { flex-wrap: wrap; row-gap: 10px; }
+  .case__id { flex: 1 1 13rem; }
+}
+/* the Arabic contact question is longer than the English one: slightly smaller so it holds the same visual weight */
+html[lang="ar"] .contact__lead { font-size: clamp(2.3rem, 4.8vw, 5.1rem); }
 .menu__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .menu .menu__row .pill { align-self: auto; }
 .arr { display: inline-block; }

@@ -13,7 +13,7 @@ export const projects = [
     name: T("Top Vision", "توب فيجن", 1),
     kind: "client",
     category: T("Client work · Commerce", "عمل لعميل · تجارة إلكترونية", 1),
-    line: T("A bilingual storefront, with the operational thinking behind it.", "متجر بلغتين، وهندسة تهتم بما وراء واجهة البيع.", 1),
+    line: T("A bilingual storefront, with the operational thinking behind it.", "متجر إلكتروني بالعربية والإنجليزية، مع اهتمام بالأنظمة والعمليات التي تدعمه."),
     badge: T("Live client website · Arabic and English", "موقع عميل منشور · بالعربية والإنجليزية"),
     status: T("Client website · delivery recorded in the 18 October 2026 handoff", "موقع عميل · التسليم موثّق في مذكرة تسليم 18 أكتوبر 2026"),
     stack: ["React", "TypeScript", "TanStack Start", "PostgreSQL", "Docker"],
@@ -31,7 +31,7 @@ export const projects = [
       "تطوير واجهات المتجر والإدارة، وربط خدمات التجارة، والعمل على نقل قاعدة البيانات واستعادتها.", 1),
     solution: T(
       "Built catalog, cart, checkout and guest-order flows alongside administration tools. Prepared the move to a VPS PostgreSQL database with verification and recovery documentation.",
-      "بنيت الكتالوج والسلة وإتمام الطلب وطلبات الزوار، إلى جانب أدوات الإدارة. وجهّزت الانتقال إلى PostgreSQL على خادم خاص مع توثيق التحقق والاستعادة.", 1),
+      "بنيت كتالوج المنتجات وسلة التسوق وخطوات إتمام الطلب، بما فيها الطلب دون إنشاء حساب، إلى جانب أدوات الإدارة. وجهّزت الانتقال إلى قاعدة بيانات PostgreSQL على خادم خاص افتراضي (VPS)، مع توثيق التحقق واستعادة البيانات."),
     decision: T(
       "Treat the database switch as an operational change: reconcile data, establish one writing authority, and verify recovery before closing the handoff.",
       "تعاملت مع نقل قاعدة البيانات كتغيير تشغيلي: مطابقة البيانات، وتحديد جهة واحدة للكتابة، والتحقق من الاستعادة قبل التسليم.", 1),
@@ -44,8 +44,8 @@ export const projects = [
     slug: "pop-shelf",
     name: T("POP Shelf", "POP Shelf"),
     kind: "product",
-    category: T("Personal project · Interactive commerce demo", "مشروع شخصي · عرض تجارة تفاعلي"),
-    line: T("A shop that behaves like a display shelf.", "متجر يتصرف كرفّ عرض."),
+    category: T("Personal project · Interactive commerce demo", "مشروع شخصي · نموذج متجر إلكتروني تفاعلي"),
+    line: T("A shop that behaves like a display shelf.", "متجر إلكتروني مستوحى من طريقة عرض المنتجات على الرفوف."),
     badge: T("Interactive demo · runs locally", "عرض تفاعلي · يعمل محلياً"),
     status: T("Local full-stack demo · not deployed · no payments taken", "عرض محلي متكامل · غير منشور · لا تُحصَّل أي مدفوعات"),
     stack: ["React", "TypeScript", "Vite", "Tailwind", "GSAP", "Three.js", "Hono", "SQLite", "Zod"],
@@ -53,25 +53,25 @@ export const projects = [
     images: [
       { src: "/work/popshelf-hero.webp", label: T("Hero shelf", "الرف الرئيسي"), alt: T("POP Shelf hero with six designer-toy figures on one shelf", "الواجهة الرئيسية في POP Shelf مع ستة مجسّمات على رفّ واحد") },
       { src: "/work/popshelf-shop.webp", label: T("Shop", "المتجر"), alt: T("POP Shelf shop page listing the figures", "صفحة المتجر في POP Shelf تعرض المجسّمات") },
-      { src: "/work/popshelf-product.webp", label: T("3D product", "منتج ثلاثي الأبعاد"), alt: T("POP Shelf product page with a live 3D figure and turn buttons", "صفحة منتج في POP Shelf مع مجسّم ثلاثي الأبعاد حي وأزرار تدوير") },
-      { src: "/work/popshelf-box.webp", label: T("Box (cart)", "الصندوق (السلة)"), alt: T("POP Shelf cart drawer showing a figure, subtotal and checkout", "درج السلة في POP Shelf يعرض مجسّماً والمجموع الفرعي وزر إتمام الطلب") },
+      { src: "/work/popshelf-product.webp", label: T("3D product", "منتج ثلاثي الأبعاد"), alt: T("POP Shelf product page with a live 3D figure and turn buttons", "صفحة منتج في POP Shelf تضم مجسّماً تفاعلياً ثلاثي الأبعاد وأزراراً لتدويره") },
+      { src: "/work/popshelf-box.webp", label: T("Box (cart)", "الصندوق (السلة)"), alt: T("POP Shelf cart drawer showing a figure, subtotal and checkout", "لوحة سلة التسوق في POP Shelf، وتعرض مجسّماً والمجموع الفرعي وزر إتمام الطلب") },
     ],
     video: { src: "/work/popshelf-demo.mp4", poster: "/work/popshelf-hero.webp" },
     problem: T(
-      "Product pages are usually flat grids of cards. POP Shelf explores a small shop where the interface behaves like a display shelf: every figure owns a colour, and navigation, product pages and the cart all happen on the same shelf line.",
-      "صفحات المنتجات عادةً شبكات مسطحة من البطاقات. يستكشف POP Shelf متجراً صغيراً تتصرف واجهته كرفّ عرض: لكل مجسّم لونه، وتجري عمليات التنقل وصفحات المنتج والسلة كلها على خط الرف نفسه."),
+      "Many stores show products in a grid of cards. POP Shelf explores a shelf-inspired alternative: every figure owns a colour, and navigation, product pages and the cart all happen on the same shelf line.",
+      "تعرض كثير من المتاجر المنتجات في شبكة من البطاقات. يقدّم POP Shelf بديلاً مستوحى من رفوف العرض: لكل مجسّم لونه، ويجمع التنقل وصفحات المنتجات والسلة في المسار البصري نفسه."),
     role: T(
       "Designed and built the whole stack: the React client and motion, the 3D viewer, the API and database, and the test suites.",
-      "صمّمت وبنيت المنظومة كاملة: واجهة React والحركة، وعارض المجسّمات ثلاثي الأبعاد، وواجهة الخادم وقاعدة البيانات، ومجموعات الاختبار."),
+      "صممت وبنيت المشروع من الواجهة إلى الخادم: واجهة React وحركاتها الانتقالية، وعارض المجسّمات ثلاثي الأبعاد، وواجهات API، وقاعدة البيانات، والاختبارات."),
     solution: T(
       "Six original designer-toy figures, a shelf hero, a pinned shelf walk, colour-wipe navigation, a live draggable 3D product viewer with an image fallback, a server-held cart, a transactional demo checkout and admin tools for price, stock and orders.",
-      "ستة مجسّمات أصلية من ألعاب المصمّمين، وواجهة رئيسية على شكل رفّ، وجولة مثبّتة على الرف، وتنقّل بانتقال لوني، وعارض ثلاثي الأبعاد قابل للسحب مع صورة بديلة، وسلة يحتفظ بها الخادم، وإتمام طلب تجريبي بمعاملة قاعدة بيانات واحدة، وأدوات إدارة للأسعار والمخزون والطلبات."),
+      "ستة مجسّمات أصلية قابلة للاقتناء، وواجهة رئيسية على شكل رف، وعرض للمنتجات يبقى ثابتاً أثناء التمرير، وتنقلات لونية بين الصفحات. يضم المشروع عارضاً تفاعلياً ثلاثي الأبعاد مع صورة بديلة عند تعذّر عرضه، وسلة محفوظة على الخادم، وإتمام طلب تجريبياً يعتمد على معاملة في قاعدة البيانات، وأدوات لإدارة الأسعار والمخزون والطلبات."),
     decision: T(
       "The server prices everything. The browser sends only figure slugs and quantities, money is integer cents, and checkout re-reads prices and decrements stock in one transaction, with an idempotency key so a double submit becomes one order.",
-      "الخادم هو من يحدد كل الأسعار. يرسل المتصفح معرّفات المجسّمات وكمياتها فقط، والمبالغ أعداد صحيحة بالسنتات، ويعيد إتمام الطلب قراءة الأسعار وإنقاص المخزون في معاملة واحدة، مع مفتاح تكرار يجعل الإرسال المزدوج طلباً واحداً."),
+      "يحدد الخادم الأسعار، ولا يرسل المتصفح سوى معرّفات المجسّمات والكميات. تُخزّن المبالغ بالسنتات كأعداد صحيحة. وعند إتمام الطلب، يعيد الخادم قراءة الأسعار ويحدّث المخزون ضمن معاملة واحدة في قاعدة البيانات، مع مفتاح يضمن عدم إنشاء أكثر من طلب عند تكرار الإرسال."),
     result: T(
       "A working local demo with a recorded walkthrough, plus 79 API and unit tests and 33 browser journeys documented in its README. No payment is taken, nothing ships, and it is not deployed, so there is no public link.",
-      "عرض محلي يعمل مع عرض مصوّر، إضافة إلى 79 اختبار واجهة ووحدات و33 مساراً في المتصفح موثّقة في ملف README الخاص به. لا تُحصَّل أي مدفوعات، ولا يُشحن شيء، وهو غير منشور، لذلك لا يوجد رابط عام."),
+      "نموذج محلي قابل للتجربة مع عرض مصوّر، ويوثّق ملف README الخاص بالمشروع 79 اختباراً للوحدات وواجهات برمجة التطبيقات، و33 سيناريو اختبار عبر المتصفح. لا تُحصّل مدفوعات ولا تُشحن منتجات، والمشروع غير منشور على الإنترنت."),
     links: [],
   },
   {
@@ -100,10 +100,10 @@ export const projects = [
       "طوّرت مسارات بالعربية والإنجليزية لاكتشاف الأفلام حسب الجوّ أو تحديد الأنواع مباشرة، مع قائمة قصيرة تراعي الوقت ورفقة المشاهدة وبيانات الكتالوج.", 1),
     decision: T(
       "Separate eligibility from ranking. Keep a shorter list when the evidence is weak, and make mood rules explicit enough to test.",
-      "فصلت أهلية الفيلم للظهور عن ترتيبه. القائمة الأقصر أفضل عند ضعف الدليل، وقواعد الجوّ واضحة بما يكفي لاختبارها.", 1),
+      "فصلت شروط اختيار الأفلام عن ترتيب الاقتراحات. وعندما لا تتوفر معلومات كافية، أفضّل قائمة أقصر على اقتراحات ضعيفة، مع قواعد واضحة لملاءمة الأجواء يمكن اختبارها."),
     result: T(
       "The interface and recommendation rules are implemented. A newer local recommendation engine is still being refined, and its mood-fit validation has not yet reached its own target, so no accuracy figure is claimed.",
-      "نُفّذت الواجهة وقواعد الاقتراح. ولا يزال محرّك اقتراحات محلي أحدث قيد التحسين، ولم يبلغ التحقق من ملاءمة الجوّ فيه هدفه بعد، لذلك لا يُذكر أي رقم للدقة."),
+      "نُفّذت الواجهة وقواعد اقتراح الأفلام. ولا يزال محرّك الاقتراحات المحلي الأحدث قيد التحسين؛ إذ لم تصل نتائج تقييم ملاءمة الأفلام للأجواء المطلوبة إلى المستوى المستهدف بعد، لذلك لا أقدّم نسبة دقة محددة."),
     links: [{ label: T("Open the public preview", "استعرض النسخة المنشورة", 1), url: "https://movie-night-engine-beta.pages.dev/" }],
   },
   {
@@ -125,7 +125,7 @@ export const projects = [
       "توجيه المنتج، وتطوير React وTypeScript، ومحرّك التدريب، وصيغة محتوى الدروس."),
     solution: T(
       "A static web app with local player profiles, a puzzle trainer, courses and lessons, spaced review, XP and streaks, a teacher analysis board, play against a bot and a local students area, plus a PGN-based lesson format for authoring courses.",
-      "تطبيق ويب ثابت بملفات تعريف لاعبين محلية، ومدرّب ألغاز، ودورات ودروس، ومراجعة متباعدة، ونقاط خبرة وسلاسل أيام، ولوحة تحليل للمعلّم، واللعب ضد روبوت، ومنطقة طلاب محلية، إضافة إلى صيغة دروس مبنية على PGN لتأليف الدورات."),
+      "تطبيق ويب ثابت يضم ملفات لاعبين محفوظة محلياً، وتدريبات على الألغاز، ودورات ودروساً، ومراجعة على فترات متباعدة، ونقاط خبرة وتتبعاً لأيام التدريب المتتالية، ولوحة تحليل للمعلّم، واللعب ضد الحاسوب، وقسماً محلياً للطلاب. ويستخدم تنسيق PGN لإعداد محتوى الدروس."),
     decision: T(
       "Keep profiles, progress and backups on the device. Classroom use then needs no account service, and no student records have to leave the machine.",
       "إبقاء الملفات الشخصية والتقدّم والنسخ الاحتياطية على الجهاز. فلا يحتاج استخدام الصف إلى خدمة حسابات، ولا تغادر سجلات الطلاب الجهاز."),
@@ -139,12 +139,12 @@ export const projects = [
     name: T("AgentCheck", "AgentCheck", 1),
     kind: "open",
     category: T("Open source · Agent evaluation", "مفتوح المصدر · تقييم الوكلاء", 1),
-    line: T("An agent score should come with an explanation.", "نتيجة تقييم الوكيل يجب أن تأتي مع تفسير.", 1),
+    line: T("An agent score should come with an explanation.", "تقييم الوكيل لا يكتمل دون تفسير النتيجة."),
     badge: T("Open source · v0.1.0", "مفتوح المصدر · v0.1.0", 1),
-    status: T("Open source · v0.1.0 · fictional example traces", "مفتوح المصدر · v0.1.0 · سجلات أمثلة خيالية"),
+    status: T("Open source · v0.1.0 · fictional example traces", "مفتوح المصدر · v0.1.0 · سجلات أمثلة افتراضية (محاكاة)"),
     stack: ["Python", "Streamlit", "pytest", "GitHub Actions"],
     accent: "#4f7ac7",
-    images: [{ src: "/work/agentcheck.webp", label: T("Dashboard", "لوحة العرض"), alt: T("AgentCheck dashboard showing a fictional delayed-parcel scenario with 100 of 100 score", "لوحة AgentCheck تعرض سيناريو خيالياً لطرد متأخر بنتيجة 100 من 100") }],
+    images: [{ src: "/work/agentcheck.webp", label: T("Dashboard", "لوحة العرض"), alt: T("AgentCheck dashboard showing a fictional delayed-parcel scenario with 100 of 100 score", "لوحة AgentCheck تعرض سيناريو افتراضياً لطرد متأخر بنتيجة 100 من 100") }],
     problem: T(
       "A final answer can look convincing even when a tool call is missing, incorrectly formed or unauthorized. A single score hides the reason.",
       "قد تبدو الإجابة مقنعة رغم غياب استدعاء أداة أو خطأ معاملاته أو عدم السماح به. والنتيجة الإجمالية وحدها لا تشرح السبب.", 1),
@@ -172,13 +172,13 @@ export const projects = [
     status: T("Open source · release verification pending", "مفتوح المصدر · التحقق من الإصدار معلّق", 1),
     stack: ["Python", "pandas", "Streamlit", "pytest"],
     accent: "#2f9d8f",
-    images: [{ src: "/work/datasentry.webp", label: T("Comparison", "المقارنة"), alt: T("DataSentry dashboard comparing two fictional CSV files", "لوحة DataSentry تقارن بين ملفَّي CSV خياليين") }],
+    images: [{ src: "/work/datasentry.webp", label: T("Comparison", "المقارنة"), alt: T("DataSentry dashboard comparing two fictional CSV files", "لوحة DataSentry تقارن بين ملفَّي CSV افتراضيين") }],
     problem: T(
       "CSV files can hide missing values, repetitions and inconsistent formats. Automatic cleanup can also damage identifiers or erase meaningful differences.",
       "قد تخفي ملفات CSV قيمًا ناقصة وتكرارًا وصيغًا غير متسقة. وقد يفسد التنظيف التلقائي المعرّفات أو يمحو فروقًا مهمة.", 1),
     role: T(
       "Built the ingestion and profiling engine, dataset comparison, CLI, local dashboard and adversarial validation fixtures.",
-      "بنيت محرّك قراءة البيانات وتحليلها، ومقارنة مجموعات البيانات، وأداة سطر الأوامر، ولوحة محلية، وحالات اختبار تتحدى الحدود.", 1),
+      "طوّرت قراءة البيانات وتحليل جودتها، ومقارنة مجموعات البيانات، وأداة سطر الأوامر، ولوحة متابعة محلية، وحالات اختبار مصممة لكشف الأخطاء في الظروف غير المعتادة."),
     solution: T(
       "Inspect missingness, exact duplicates, conservative type checks, IQR anomalies and text variants. Compare schemas and quality rates, with evidence and aggregate JSON reports.",
       "يفحص النواقص والتكرار المطابق وأنواع القيم بحذر، ويرصد الشذوذ بطريقة IQR والاختلافات النصية. ويقارن البنية ومعدلات الجودة، مع أدلة وتقارير JSON إجمالية.", 1),
@@ -205,29 +205,29 @@ export const experiments = [
     stack: ["Laravel", T("Separate AI-related services", "خدمات منفصلة متعلقة بالذكاء الاصطناعي")],
     text: T(
       "Appointments, pet health histories, adoption workflows and preliminary symptom support in one experience, built together with Omar Anouti. It explores how software can make pet care easier to manage. It is an academic project: not a deployed clinic system, and no diagnostic reliability is claimed.",
-      "يجمع المواعيد والسجل الصحي للحيوانات وإجراءات التبنّي والدعم الأولي لفهم الأعراض في تجربة واحدة، وقد طوّرناه معاً أنا وOmar Anouti. يستكشف كيف يمكن للبرمجيات أن تجعل رعاية الحيوانات الأليفة أسهل في الإدارة. هو مشروع أكاديمي: ليس نظاماً مطبّقاً في عيادة، ولا يُدّعى له أي موثوقية تشخيصية."),
+      "يجمع المواعيد والسجل الصحي للحيوانات وإجراءات التبنّي والدعم الأولي لفهم الأعراض في تجربة واحدة. طوّرت هذا المشروع بالتعاون مع Omar Anouti. يستكشف كيف يمكن للبرمجيات أن تجعل رعاية الحيوانات الأليفة أسهل في الإدارة. هو مشروع أكاديمي: ليس نظاماً مطبّقاً في عيادة، ولا يُدّعى له أي موثوقية تشخيصية."),
   },
   {
     id: "whatsapp-agent",
     name: T("AI WhatsApp Business Agent", "وكيل واتساب للأعمال بالذكاء الاصطناعي"),
     group: "prototype",
     label: T("Prototype", "نموذج أولي"),
-    status: T("Local demo · no live providers", "عرض محلي · بلا مزوّدين فعليين"),
+    status: T("Local demo · no live providers", "نموذج توضيحي محلي · دون ربط فعلي بالخدمات الخارجية"),
     stack: ["Next.js", "TypeScript", "Tailwind", "Zod", "Vitest"],
     text: T(
       "A demonstration of business messaging automation: a bilingual WhatsApp-style chat simulator, deterministic mock replies, knowledge matching, lead capture and a human-handoff queue over seeded Qatar cosmetics data. The WhatsApp, database and model providers are scaffolds, so the demo runs without credentials. It is separate from the Top Vision work.",
-      "عرض توضيحي لأتمتة رسائل الأعمال: محاكي دردشة بأسلوب واتساب بلغتين، وردود تجريبية حتمية، ومطابقة للمعرفة، والتقاط للعملاء المحتملين، وطابور لتحويل المحادثات إلى فريق بشري، على بيانات مُعدّة مسبقاً لمتجر مستحضرات تجميل قطري. مزوّدو واتساب وقاعدة البيانات والنماذج هياكل جاهزة للربط فقط، لذا يعمل العرض دون بيانات اعتماد. وهو منفصل عن عمل توب فيجن."),
+      "نموذج توضيحي لأتمتة رسائل الأعمال، يضم محاكي محادثات بأسلوب واتساب بالعربية والإنجليزية، وردوداً محاكاة وفق قواعد ثابتة، ومطابقة الأسئلة بالمعلومات المتاحة، وتسجيل بيانات العملاء المحتملين، وقائمة انتظار لتحويل المحادثات إلى موظف عند الحاجة. يستخدم بيانات تجريبية معدّة مسبقاً لمتجر مستحضرات تجميل قطري. الربط بواتساب وقاعدة البيانات ونماذج الذكاء الاصطناعي ما زال هيكلاً أولياً غير مفعّل، لذلك يعمل العرض دون بيانات اعتماد. هذا مشروع منفصل عن توب فيجن."),
   },
   {
     id: "doc-explainer",
     name: T("AI Document Explainer", "شارح المستندات بالذكاء الاصطناعي"),
     group: "prototype",
     label: T("Prototype", "نموذج أولي"),
-    status: T("Local prototype · mock AI mode", "نموذج محلي · وضع ذكاء اصطناعي تجريبي"),
+    status: T("Local prototype · mock AI mode", "نموذج أولي محلي · استجابات محاكاة دون نموذج ذكاء اصطناعي فعلي"),
     stack: ["Next.js", "TypeScript", "Zod", "Vitest"],
     text: T(
       "Fictional rental, insurance and university documents, or pasted and uploaded .txt text, become plain-language summaries with dates, fees, obligations and red flags, plus questions answered with citations to the source passage. It runs in a mock AI mode; PDF upload is a scaffold, and it is not legal or official advice.",
-      "مستندات خيالية للإيجار والتأمين والسياسات الجامعية، أو نصوص .txt تُلصق أو تُرفع، تتحول إلى ملخصات بلغة مبسّطة تتضمن المواعيد والرسوم والالتزامات ونقاط الخطر، مع إجابات عن الأسئلة تشير إلى المقطع المصدر. يعمل بوضع ذكاء اصطناعي تجريبي؛ ورفع ملفات PDF هيكل أولي فقط، وهو ليس استشارة قانونية أو رسمية."),
+      "نموذج توضيحي يستخدم مستندات افتراضية للإيجار والتأمين والجامعة، أو نصوصاً ملصقة وملفات TXT، لعرض ملخصات مبسطة للمواعيد والرسوم والالتزامات والنقاط التي تستدعي الانتباه، مع إجابات مرتبطة بمقاطع من المصدر. الاستجابات في هذه النسخة محاكاة وليست ناتجة عن نموذج ذكاء اصطناعي فعلي. رفع ملفات PDF ما زال جزءاً أولياً غير مكتمل، والمخرجات ليست استشارة قانونية أو رأياً رسمياً."),
   },
   {
     id: "build-checkpoint",
@@ -238,18 +238,18 @@ export const experiments = [
     stack: [T("Local workflow tooling", "أدوات سير عمل محلية")],
     text: T(
       "A personal local tool for AI-assisted coding that works from explicit intent, phased plans, review and resumable checkpoints. It is in active development and not a finished product.",
-      "أداة شخصية محلية للبرمجة بمساعدة الذكاء الاصطناعي، تعمل انطلاقاً من نية صريحة وخطط مرحلية ومراجعة ونقاط حفظ قابلة للاستئناف. هي قيد التطوير النشط وليست منتجاً مكتملاً."),
+      "أداة شخصية تعمل محلياً لتنظيم البرمجة بمساعدة الذكاء الاصطناعي، انطلاقاً من هدف واضح وخطة على مراحل، مع مراجعة العمل وحفظ نقاط يمكن استئنافه منها. الأداة ما زالت قيد التطوير وليست منتجاً مكتملاً."),
   },
   {
     id: "dashboard-demo",
-    name: T("Spreadsheet dashboard demo", "تجربة لوحة جداول البيانات"),
+    name: T("Spreadsheet dashboard demo", "نموذج لوحة متابعة لجدول بيانات"),
     group: "tools",
     label: T("Small experiment", "تجربة صغيرة"),
-    status: T("Fictional data · embedded snapshot", "بيانات خيالية · لقطة مضمّنة"),
+    status: T("Fictional data · embedded snapshot", "بيانات تجريبية · نسخة ثابتة من البيانات"),
     stack: ["HTML", "CSV"],
     text: T(
       "A small experiment that turns 15 fictional inquiries into a self-contained dashboard snapshot: 6 new, 5 follow-up and 4 booked. The data is embedded, with no live sync and no client outcome behind it.",
-      "تجربة صغيرة تحوّل 15 استفساراً خيالياً إلى لقطة لوحة مستقلة: 6 جديدة و5 للمتابعة و4 محجوزة. البيانات مضمّنة، بلا مزامنة مباشرة ولا نتيجة حقيقية لعميل وراءها."),
+      "تجربة تحوّل جدولاً يضم 15 استفساراً افتراضياً إلى لوحة متابعة مستقلة: 6 استفسارات جديدة، و5 تحتاج إلى متابعة، و4 حالات حجز مؤكدة. البيانات محفوظة داخل الصفحة ولا تتزامن مع مصدر خارجي، والمثال لا يمثل نتائج فعلية لعميل."),
   },
 ];
 
@@ -257,18 +257,18 @@ export const capabilities = [
   {
     tag: T("Web products & commerce", "منتجات الويب والتجارة"),
     title: T("Storefronts that run on solid ground", "متاجر تقوم على أساس متين"),
-    text: T("Bilingual shops, admin tools and checkout flows, built with the data and operations behind them in mind.", "متاجر بلغتين، وأدوات إدارة، ومسارات إتمام طلب، تُبنى مع الانتباه للبيانات والتشغيل الذي يقف خلفها."),
+    text: T("Bilingual shops, admin tools and checkout flows, built with the data and operations behind them in mind.", "متاجر بالعربية والإنجليزية، وأدوات إدارة، وخطوات واضحة لإتمام الطلب، مع مراعاة إدارة البيانات ومتطلبات التشغيل."),
     proof: [["case", "top-vision"], ["case", "pop-shelf"], ["case", "sahra"]],
   },
   {
     tag: T("AI tools & assistants", "أدوات ومساعدات الذكاء الاصطناعي"),
     title: T("Assistants with clear boundaries", "مساعدون بحدود واضحة"),
-    text: T("Tools that say what they know and hand off when they should. These are demonstrations, not production deployments.", "أدوات توضّح ما تعرفه وتحوّل المحادثة إلى إنسان عند الحاجة. هذه عروض توضيحية، لا أنظمة قيد الإنتاج."),
+    text: T("Tools that say what they know and hand off when they should. These are demonstrations, not production deployments.", "أدوات تعمل ضمن المعلومات المتاحة لها وتحوّل المحادثة إلى موظف عند الحاجة. المشاريع المعروضة هنا نماذج توضيحية وليست أنظمة منشورة للاستخدام الفعلي."),
     proof: [["exp", "doc-explainer", T("Document Explainer", "شارح المستندات")], ["exp", "whatsapp-agent", T("WhatsApp agent demo", "عرض وكيل واتساب")]],
   },
   {
     tag: T("Automations & integrations", "الأتمتة والتكاملات", 1),
-    title: T("Connected systems, careful edges", "أنظمة مترابطة، وحالات طرفية بعناية"),
+    title: T("Connected systems that handle exceptions", "أنظمة مترابطة تراعي الحالات الاستثنائية"),
     text: T("Join the services a business already uses, and handle the exceptions as carefully as the normal path.", "ربط الأدوات التي يستخدمها العمل بالفعل، مع العناية بالحالات الاستثنائية بقدر المسار المعتاد.", 1),
     proof: [["case", "top-vision", T("Top Vision data cutover", "نقل بيانات توب فيجن")], ["case", "sahra", T("Sahra catalog integration", "ربط كتالوج سهرة")]],
   },
@@ -281,8 +281,8 @@ export const capabilities = [
 ];
 
 export const approach = [
-  { title: T("Understand the problem", "فهم المشكلة"), text: T("Start with the people, the workflow and what a useful outcome looks like. Define the problem before choosing tools.", "أبدأ بالأشخاص وسير العمل والنتيجة المفيدة لهم. أحدد المشكلة قبل اختيار الأدوات.", 1), practice: T("Top Vision: bilingual shoppers, shop administrators, and the data that had to survive a move.", "توب فيجن: متسوّقون بلغتين، ومسؤولو المتجر، وبيانات كان لا بد أن تنجو من الانتقال."), slug: "top-vision" },
-  { title: T("Design the experience", "تصميم التجربة"), text: T("Map the smallest useful system. Make boundaries, data flow and trade-offs explicit before implementation.", "أرسم أبسط نظام يحقق الهدف، وأوضح حدوده وتدفق البيانات والمفاضلات قبل التنفيذ.", 1), practice: T("Sahra: eligibility separated from ranking before any interface polish.", "سهرة: فصل أهلية الفيلم عن ترتيبه قبل أي تحسين للواجهة."), slug: "sahra" },
+  { title: T("Understand the problem", "فهم المشكلة"), text: T("Start with the people, the workflow and what a useful outcome looks like. Define the problem before choosing tools.", "أبدأ بالأشخاص وسير العمل والنتيجة المفيدة لهم. أحدد المشكلة قبل اختيار الأدوات.", 1), practice: T("Top Vision: bilingual shoppers, shop administrators, and the data that had to survive a move.", "توب فيجن: تجربة تسوق بالعربية والإنجليزية، وأدوات لإدارة المتجر، ونقل البيانات دون فقدانها."), slug: "top-vision" },
+  { title: T("Design the experience", "تصميم التجربة"), text: T("Map the smallest useful system. Make boundaries, data flow and trade-offs explicit before implementation.", "أرسم أبسط نظام يحقق الهدف، وأوضح حدوده وتدفق البيانات والمفاضلات قبل التنفيذ.", 1), practice: T("Sahra: eligibility separated from ranking before any interface polish.", "سهرة: فصل شروط اختيار الأفلام عن طريقة ترتيب الاقتراحات، قبل تحسين الواجهة."), slug: "sahra" },
   { title: T("Build and integrate", "البناء والتكامل"), text: T("Connect the pieces into a working product, kept focused, readable and maintainable.", "أربط الأجزاء في منتج يعمل، بتنفيذ مركز وكود واضح يسهل فهمه وصيانته.", 1), practice: T("POP Shelf: server-owned prices and a single-transaction checkout.", "POP Shelf: أسعار يحددها الخادم، وإتمام طلب في معاملة واحدة."), slug: "pop-shelf" },
-  { title: T("Test and refine", "الاختبار والتحسين"), text: T("Test decisions against real behaviour, check the edge cases and write down what is still uncertain.", "أختبر القرارات على سلوك فعلي. أفحص الحالات الطرفية وتجربة الاستخدام، وأوثق ما لم يُحسم بعد.", 1), practice: T("DataSentry: adversarial CSV fixtures, and a release held until export checks pass.", "DataSentry: ملفات CSV اختبارية صعبة، وإصدار معلّق حتى تنجح فحوص التصدير."), slug: "datasentry" },
+  { title: T("Test and refine", "الاختبار والتحسين"), text: T("Test decisions against real behaviour, check the edge cases and write down what is still uncertain.", "أختبر القرارات على سلوك فعلي. أفحص الحالات الطرفية وتجربة الاستخدام، وأوثق ما لم يُحسم بعد.", 1), practice: T("DataSentry: adversarial CSV fixtures, and a release held until export checks pass.", "DataSentry: اختبارات بملفات CSV تتضمن حالات صعبة، وتأجيل الإصدار إلى حين التحقق من تصدير التقارير."), slug: "datasentry" },
 ];

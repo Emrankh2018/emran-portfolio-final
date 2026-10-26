@@ -20,7 +20,10 @@ export function initCases({ lenis }) {
           <img class="case__logo" id="caseLogo" alt="" hidden />
           <div><p class="eyebrow" id="caseCat"></p><h2 id="caseName"></h2></div>
         </div>
-        <button class="pill case__close" type="button" id="caseClose"></button>
+        <div class="case__actions">
+          <button class="lang-switch case__lang" type="button" id="caseLang" data-lang-switch></button>
+          <button class="pill case__close" type="button" id="caseClose"></button>
+        </div>
       </header>
       <div class="case__body" id="caseBody">
         <div class="case__media">
@@ -48,6 +51,14 @@ export function initCases({ lenis }) {
   let current = null;
   let tabIndex = 0;
 
+  function syncSwitch() {
+    const sw = $("caseLang");
+    sw.textContent = t("lang.label");
+    sw.setAttribute("lang", t("lang.target"));
+    sw.setAttribute("aria-label", t("lang.aria"));
+  }
+  syncSwitch();
+
   const itemsOf = (p) => [...p.images.map((im) => ({ type: "img", ...im })), ...(p.video ? [{ type: "video", label: t("case.walk"), ...p.video }] : [])];
 
   function renderMedia(p, idx) {
@@ -71,6 +82,7 @@ export function initCases({ lenis }) {
     $("caseName").textContent = pick(p.name);
     const logo = $("caseLogo");
     if (p.logo) { logo.src = p.logo; logo.hidden = false; } else logo.hidden = true;
+    syncSwitch();
     $("caseClose").innerHTML = `${esc(t("case.close"))} <span aria-hidden="true">✕</span>`;
     $("caseClose").setAttribute("aria-label", t("case.closeAria"));
     $("caseStatus").innerHTML = `<span class="dot" aria-hidden="true"></span>${esc(pick(p.status))}`;
@@ -167,7 +179,13 @@ export function initCases({ lenis }) {
   /** Re-render an open case study after a language change (keeps the selected visual). */
   function relocalize() {
     const wasFocus = document.activeElement && dlg.contains(document.activeElement) ? document.activeElement.id : "";
+    const body = $("caseBody");
+    const read = body.scrollHeight > body.clientHeight ? body.scrollTop / (body.scrollHeight - body.clientHeight) : 0;
+    const dlgRead = dlg.scrollHeight > dlg.clientHeight ? dlg.scrollTop / (dlg.scrollHeight - dlg.clientHeight) : 0;
     if (dlg.open && current) fill(bySlug[current], true);
+    // text length differs between languages: keep the same relative read position
+    body.scrollTop = read * (body.scrollHeight - body.clientHeight);
+    dlg.scrollTop = dlgRead * (dlg.scrollHeight - dlg.clientHeight);
     if (wasFocus && $(wasFocus)) $(wasFocus).focus({ preventScroll: true });
   }
 

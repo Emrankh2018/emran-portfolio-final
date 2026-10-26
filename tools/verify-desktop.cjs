@@ -137,8 +137,9 @@ const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); 
     ck(L + "no leftover placeholder", !(await p.evaluate(() => /Prototype boundary|follow once this direction/.test(document.body.innerText))));
     ck(L + "no horizontal overflow", (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 1);
     await p.evaluate(() => __cases.open("sahra", null)); await wait(400);
-    for (let i = 0; i < 14; i++) await p.keyboard.press("Tab");
-    ck(L + "focus stays inside open dialog", await p.evaluate(() => !!document.activeElement.closest("#case")));
+    let behind = 0; // native modal dialog: focus may pass through the browser UI at the wrap point, but must never reach the page behind
+    for (let i = 0; i < 24; i++) { await p.keyboard.press("Tab"); if (await p.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && a !== document.documentElement && !a.closest("#case"); })) behind++; }
+    ck(L + "focus stays inside open dialog", behind === 0, `${behind} presses landed on the page behind`);
     await p.keyboard.press("Escape"); await wait(300);
     ck(L + "console clean", errs.length === 0, errs.join(" | ").slice(0, 300));
     ck(L + "no 4xx/5xx local responses", bad.length === 0, bad.join(","));

@@ -41,13 +41,13 @@ export const UI = {
   "hero.alt": T("Emran Khammash, AI and automation engineer", "عمران خماش، مهندس ذكاء اصطناعي وأتمتة", 1),
 
   "about.eyebrow": T("About me", "نبذة عني", 1),
-  "about.title": T("AI systems, built for <span class=\"accent\">real work.</span>", "أنظمة ذكية، تُبنى <span class=\"accent\">لعمل حقيقي.</span>", 1),
+  "about.title": T("AI systems, built for <span class=\"accent\">real work.</span>", "أنظمة ذكاء اصطناعي <span class=\"accent\">لتلبية احتياجات العمل الفعلية.</span>"),
   "about.p1": T("I’m Emran Khammash, an AI &amp; Automation Engineer based in Doha. I design and build AI systems, intelligent agents, business automations, and full-stack web applications.", "أنا عمران خماش، مهندس ذكاء اصطناعي وأتمتة مقيم في الدوحة. أصمم وأبني أنظمة ذكاء اصطناعي ووكلاء أذكياء، وأتمتة للأعمال، وتطبيقات ويب متكاملة من الواجهة إلى الخادم.", 1),
   "about.p2": T("My work connects interfaces, services, and data into practical products, from bilingual websites to automated workflows. I take projects from understanding the problem through design, implementation, and testing, with a focus on clear decisions, intuitive experiences, and dependable systems.", "أربط الواجهات والخدمات والبيانات في حلول عملية، من المواقع ثنائية اللغة إلى مسارات العمل المؤتمتة. أعمل على المشروع من فهم المشكلة وتصميم الحل إلى التنفيذ والاختبار، مع التركيز على قرارات واضحة، وتجربة استخدام سهلة، وأنظمة يمكن الاعتماد عليها.", 1),
 
   "cap.eyebrow": T("What I build", "ماذا أبني", 1),
-  "cap.title": T("Connected thinking. <span class=\"accent\">Useful systems.</span>", "تفكير يربط الأفكار <span class=\"accent\">بأنظمة مفيدة.</span>", 1),
-  "cap.practice": T("In practice", "من التطبيق"),
+  "cap.title": T("Connected thinking. <span class=\"accent\">Useful systems.</span>", "أربط الأفكار <span class=\"accent\">لأبني أنظمة عملية.</span>"),
+  "cap.practice": T("In practice", "مثال عملي"),
 
   "work.eyebrow": T("Selected work", "أعمال مختارة", 1),
   "work.title": T("Built around <span class=\"accent\">real problems.</span>", "كل مشروع يبدأ <span class=\"accent\">بمشكلة حقيقية.</span>", 1),
@@ -58,11 +58,11 @@ export const UI = {
   "scene.read": T("Read the case study", "اقرأ تفاصيل المشروع", 1),
   "scene.local": T("Runs locally · walkthrough in the case study", "يعمل محلياً · عرض مصوّر في صفحة المشروع"),
   "more.title": T("More selected work", "المزيد من الأعمال المختارة"),
-  "more.text": T("Smaller products and open-source tools, each with a full case study.", "منتجات أصغر وأدوات مفتوحة المصدر، ولكل منها صفحة تفاصيل كاملة."),
+  "more.text": T("More projects and open-source tools, with details on how they were built.", "مشاريع وأدوات أخرى، مع تفاصيل تنفيذ كل منها."),
   "more.case": T("Case study", "تفاصيل المشروع"),
   "more.open": T("Open the {n} case study", "افتح تفاصيل مشروع {n}"),
   "lab.title": T("Experiments &amp; studies", "تجارب ودراسات"),
-  "lab.text": T("Academic work, prototypes and personal tools, labelled by what they are. None is a client product.", "أعمال أكاديمية ونماذج أولية وأدوات شخصية، موصوفة كما هي. ليس أيٌّ منها منتجاً لعميل."),
+  "lab.text": T("Academic projects, prototypes and personal tools, with their current stage clearly labelled. This collection excludes client work.", "مشاريع أكاديمية ونماذج أولية وأدوات شخصية، مع توضيح مرحلة كل مشروع. لا تشمل هذه المجموعة مشاريع منفّذة لعملاء."),
   "lab.filter": T("Filter experiments", "تصفية التجارب"),
   "lab.all": T("All", "الكل"),
   "lab.academic": T("Academic", "أكاديمي"),
@@ -75,13 +75,13 @@ export const UI = {
   "approach.see": T("See the {n} case study", "اطّلع على تفاصيل مشروع {n}"),
 
   "contact.eyebrow": T("Contact", "تواصل", 1),
-  "contact.lead": T("Have a product, workflow or idea that needs <span class=\"accent\">careful engineering?</span>", "هل لديك منتج أو سير عمل أو فكرة تحتاج إلى <span class=\"accent\">هندسة متأنية؟</span>"),
-  "contact.text": T("Send a short note about what you are building and what makes it difficult.", "أرسل ملاحظة قصيرة عمّا تبنيه وما الذي يجعله صعباً."),
+  "contact.lead": T("Have a product to build, a workflow to improve, or an idea to <span class=\"accent\">bring to life?</span>", "هل لديك منتج تريد تطويره، أو سير عمل ترغب في تحسينه، أو فكرة <span class=\"accent\">تريد تنفيذها؟</span>"),
+  "contact.text": T("Send a short note about your project and the challenges you want to solve.", "أرسل لي نبذة عن مشروعك والتحديات التي ترغب في حلّها."),
   "contact.email": T("Email Emran", "راسل عمران", 1),
-  "contact.subject": T("Project conversation", "حديث عن مشروع"),
-  "contact.copy": T("Copy email address", "انسخ عنوان البريد"),
+  "contact.subject": T("Project conversation", "استفسار بشأن مشروع"),
+  "contact.copy": T("Copy email address", "نسخ البريد الإلكتروني"),
   "contact.copied": T("Copied ✓", "تم النسخ ✓"),
-  "contact.copiedMsg": T("Email address copied.", "تم نسخ عنوان البريد."),
+  "contact.copiedMsg": T("Email address copied.", "تم نسخ البريد الإلكتروني."),
   "contact.selected": T("Selected: press Ctrl+C", "حُدِّد: اضغط Ctrl+C"),
   "contact.selectedMsg": T("Copying was blocked. The address is selected: press Ctrl+C to copy it.", "تعذّر النسخ تلقائياً. حُدِّد العنوان: اضغط Ctrl+C لنسخه."),
   "contact.github": T("GitHub profile", "حسابي على GitHub", 1),
@@ -100,7 +100,7 @@ export const UI = {
   "case.built": T("What I built", "التنفيذ", 1),
   "case.decision": T("A decision worth explaining", "قرار هندسي مهم", 1),
   "case.result": T("Outcome and status", "النتيجة والحالة الحالية", 1),
-  "case.noLink": T("No public link: this is a local demo, so the visuals and walkthrough above are the way to see it.", "لا يوجد رابط عام: هذا عرض محلي، لذا تُعرض الصور والعرض المصوّر أعلاه بدلاً منه."),
+  "case.noLink": T("No public link: this is a local demo, so the visuals and walkthrough above are the way to see it.", "هذا نموذج يعمل محلياً ولم يُنشر على الإنترنت. يمكنك الاطلاع عليه من خلال الصور والعرض المصوّر أعلاه."),
   "case.walk": T("Walkthrough", "عرض مصوّر"),
   "case.walkLabel": T("40-second walkthrough: hero, menu, colour wipe, 3D viewer, box and demo checkout", "عرض مصوّر مدته 40 ثانية: الواجهة الرئيسية والقائمة والانتقال اللوني وعارض المنتج ثلاثي الأبعاد والصندوق وإتمام الطلب التجريبي"),
 
@@ -143,6 +143,10 @@ export function applyHead(project) {
   const desc = project ? pick(project.line) : t("meta.desc");
   set('meta[name="description"]', "content", desc);
   set('link[rel="canonical"]', "href", url);
+  const page = origin + path;
+  set('link[rel="alternate"][hreflang="en"]', "href", page);
+  set('link[rel="alternate"][hreflang="ar"]', "href", page + "?lang=ar");
+  set('link[rel="alternate"][hreflang="x-default"]', "href", page);
   set('meta[property="og:url"]', "content", url);
   set('meta[property="og:title"]', "content", project ? document.title : t("meta.ogTitle"));
   set('meta[property="og:description"]', "content", project ? desc : t("meta.ogDesc"));
