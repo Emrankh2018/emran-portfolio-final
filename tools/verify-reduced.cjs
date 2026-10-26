@@ -1,5 +1,5 @@
 // Reduced-motion version: nothing pinned or hidden, every section readable, navigation and case studies still work.
-const { chromium } = require("playwright"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const base = process.env.BASE || "http://127.0.0.1:4173"; const results = [];
 const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 const inter = (a, b) => a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
@@ -22,7 +22,7 @@ const inter = (a, b) => a.left < b.right - 2 && a.right > b.left + 2 && a.top < 
     ck(L + `capability cards (${cap.mode}) clear the heading, each other and their area`, hit.length === 0 && pair.length === 0 && inside, JSON.stringify({ hit, pair, inside }));
     // nav + case study + filter + copy in reduced motion
     const sel = mobile ? null : '.nav__links a[data-nav="approach"]';
-    if (!mobile) { await p.click(sel); await wait(700); ck(L + "nav → Approach lands and is marked current", (await p.evaluate(() => document.querySelector('.nav__links [aria-current="true"]')?.textContent)) === "Approach"); }
+    if (!mobile) { await p.click(sel); await wait(700); ck(L + "nav → Approach lands and is marked current", (await p.evaluate(() => document.querySelector('.nav__links [aria-current="true"]')?.dataset.nav)) === "approach"); }
     await p.evaluate(() => document.querySelector('[data-case="top-vision"]').click()); await wait(600);
     ck(L + "case study opens", await p.evaluate(() => document.getElementById("case").open));
     await p.keyboard.press("Escape"); await wait(400);

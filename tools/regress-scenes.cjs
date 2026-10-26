@@ -1,6 +1,6 @@
 // Regression: pinned Work scenes must never be clipped by the viewport, overlap the selector rail, or overlap each other.
 // Otherwise the layout must fall back to the stacked version. Run: NODE_PATH="$(npm root -g)" node tools/regress-scenes.cjs
-const { chromium } = require("playwright"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const base = process.env.BASE || "http://127.0.0.1:5188"; const results = [];
 const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 const sizes = [[1440, 900], [1280, 800], [1466, 734], [1280, 640], [1280, 560], [1100, 700], [900, 700], [1024, 600]];

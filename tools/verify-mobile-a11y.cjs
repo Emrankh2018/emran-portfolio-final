@@ -1,6 +1,6 @@
 // Mobile/tablet fit checks + structural accessibility checks. NOT a screen-reader test and not a substitute for one.
 // Run: NODE_PATH="$(npm root -g)" node tools/verify-mobile-a11y.cjs   (BASE=http://127.0.0.1:4173 for the production preview)
-const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const fs = require("fs"), path = require("path");
 const base = process.env.BASE || "http://127.0.0.1:5188"; const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 const lum = (hex) => { const c = hex.match(/\w\w/g).map((h) => parseInt(h, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };

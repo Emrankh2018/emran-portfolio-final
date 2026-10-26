@@ -1,6 +1,6 @@
 // Whole-page tour at any viewport. Desktop pinned layouts: named stops. Narrow layouts: viewport-sized steps.
 // Run: NODE_PATH="$(npm root -g)" node tools/tour2.cjs <W> <H> [mobile] [baseUrl]
-const { chromium } = require("playwright"); const path = require("path"), fs = require("fs");
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const path = require("path"), fs = require("fs");
 const W = +process.argv[2] || 1440, H = +process.argv[3] || 900, mobile = process.argv[4] === "mobile";
 const base = process.argv[5] || "http://127.0.0.1:5188";
 const out = path.join(__dirname, "..", "screenshots", "v4"); fs.mkdirSync(out, { recursive: true });
@@ -11,7 +11,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const p = await c.newPage();
   const errs = []; p.on("console", (m) => m.type() === "error" && errs.push(m.text())); p.on("pageerror", (e) => errs.push(String(e)));
   await p.goto(base + "/?nointro&testhooks"); await wait(2000);
-  const tag = `${W}x${H}`;
+  const tag = (process.env.LANG_AR ? "ar-" : "") + `${W}x${H}`;
   const total = await p.evaluate(() => document.documentElement.scrollHeight);
   const shot = async (n, y) => { await p.evaluate((y) => window.__preview.lenis.scrollTo(y, { immediate: true }), y); await wait(1300); await p.screenshot({ path: path.join(out, `${tag}-${n}.png`) }); };
   if (!mobile && W >= 900) {

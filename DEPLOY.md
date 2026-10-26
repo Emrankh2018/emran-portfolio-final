@@ -2,12 +2,12 @@
 
 Status: **prepared, not deployed.** Nothing here has been published, pushed or pointed at DNS. Each command below needs the owner's explicit go-ahead.
 
-## Target (read from the original project's `docs/MAINTENANCE.md` and `wrangler.jsonc`, not assumed)
+## Target (verified read-only on 26 Oct 2026, nothing written)
 - Host: Cloudflare Workers with static assets, Free plan, no database, no paid API, no domain purchase.
-- Worker name: `emran-portfolio`. Public origin: `https://emran-portfolio.omrankhammash.workers.dev/` (the historical live site; HTTP 200 on 26 Oct 2026).
-- `wrangler.jsonc` in this folder: `name emran-portfolio`, `assets.directory ./dist`, `not_found_handling single-page-application`, `workers_dev true`.
-- `account_id` is copied from the original `wrangler.jsonc`. It identifies the account (it is not a credential); confirm it is the intended account before deploying. No tokens or secrets are in this repository.
-- **Deploying under this name replaces the current live site.**
+- Worker `emran-portfolio` on the account whose ID is in `wrangler.jsonc` (`ce4cd8f4f43232d4b18dcd07b56eeaf1`). Public origin `https://emran-portfolio.omrankhammash.workers.dev/` (HTTP 200 on `/` and `/work/sahra`).
+- How it was checked, with Wrangler 4.151.2 and the existing OAuth login only: `wrangler whoami` lists exactly one account, ID `ce4cd8f4…49f9f` equal to the config; `wrangler deployments list --name emran-portfolio` and `versions list` show the live worker's single deployment, created 2026-10-19T22:58:35Z by the owner's Cloudflare login, version **`7915f07c-04eb-4317-8cf3-1571cf49258e`**; `wrangler deployments list --name emran-portfolio-v2` returns "This Worker does not exist on your account" (code 10007), and `emran-portfolio-v2.omrankhammash.workers.dev` returns 404, so that staging name is free. A `wrangler deploy --dry-run` against the final `dist` read 30 entries (26 files in 4 folders) and uploaded nothing.
+- `wrangler.jsonc`: `name emran-portfolio`, `assets.directory ./dist`, `not_found_handling single-page-application`, `workers_dev true`. No tokens or secrets are in the repository. The OAuth token on this machine has write scopes; it was used only for the read-only calls above.
+- **Deploying under this name replaces the current live (bilingual, original) site.**
 
 ## Routing and public-link compatibility
 | Old URL | In this build |
@@ -16,14 +16,15 @@ Status: **prepared, not deployed.** Nothing here has been published, pushed or p
 | `/work/top-vision`, `/work/sahra`, `/work/agentcheck`, `/work/datasentry` (the original case-study routes) | Same paths open the matching case study over the page (single-page fallback serves `index.html`) |
 | `/work/pop-shelf`, `/work/knightlight` | New case studies |
 | `#work`, `#approach`, `#about`, `#contact` | All resolve |
-| `?lang=ar` and `/work/<slug>?lang=ar` | **Not supported: they show the English page.** See "Language decision" |
+| `?lang=ar` and `/work/<slug>?lang=ar` | Supported: open in Arabic (RTL), including refresh and Back/Forward |
 | Unknown `/work/<x>` | Serves Home (HTTP 200), no case study opens |
 
-## Language decision (open launch blocker)
-The live site is bilingual (English and Arabic with right-to-left layout). This candidate is **English only**. All new sections (capabilities, approach, experiments, contact, interface strings) have no Arabic text, and the pinned scenes have not been built or tested right-to-left. No language control exists in the candidate, so nothing is broken or fake, but deploying it to the live address would remove Arabic from the public site. Options:
-1. Accept English-only for launch and add Arabic later (the original Arabic copy for hero, About and the four original case studies is in the original `src/copy.ts` and `src/projects.ts`).
-2. Complete and verify Arabic/RTL first (needs new Arabic copy for every new section, owner review, and RTL testing of the path, pinned scenes and dialog).
-3. Stage the English candidate on a separate address and keep the bilingual site live until Arabic is done (command below).
+## Languages
+The candidate is now bilingual (English and Arabic/RTL) with a header and mobile-menu language switch. Language lives in the URL (`?lang=ar`), as on the original site, so existing Arabic links keep working. Notes:
+- Arabic copy was drafted by Claude. 139 strings are new and 80 are reused from the original approved Arabic; **please have a native speaker read `ARABIC-COPY-REVIEW.md` before publishing.**
+- Link-preview and search bots that do not run JavaScript see the English title/description on `?lang=ar` URLs, because static hosting serves one HTML file (`hreflang` alternates are present). A tiny edge Worker could rewrite the head per language; it is not included to avoid adding a backend.
+- The social card image is English-only.
+- Cost: English visitors download no Arabic font; Arabic visitors fetch one 180 KB same-origin WOFF2.
 
 ## Commands (run from `E:\AI-HQ\Projects\emran-portfolio-redesign`)
 ```powershell
@@ -40,17 +41,17 @@ Final publication (replaces the live site; **needs authorization**):
 ```powershell
 npm run deploy               # = build + npx wrangler@4.151.2 deploy
 ```
-A dry run was already executed with the same Wrangler version (4.151.2) against this configuration: it read 28 asset files from `dist` and exited without uploading.
+A dry run was already executed with the same Wrangler version (4.151.2) against this configuration: it read 26 files from `dist` and exited without uploading.
 
-## What goes into `dist` (2.0 MB, 28 files)
-Built HTML/CSS/JS (168 kB JS, 63 kB gzip), Outfit font and its licence, the framed portrait (two sizes), project screenshots and logos, `social.jpg` (1200×630), `favicon.svg`, `robots.txt`, and `work/popshelf-demo.mp4` (785 KB, loaded only when someone opens the POP Shelf walkthrough tab). Not included: sources, tools, screenshots, recordings, notes, `.env`, databases, logs. Production build contains no `localhost`, `127.0.0.1` or preview wording (searched), and test hooks (`window.__preview`, `window.__cases`) are off unless `?testhooks` is added.
+## What goes into `dist` (≈2.2 MB, 26 files)
+Built HTML/CSS/JS (≈200 kB JS, ≈74 kB gzip, includes both languages), Outfit font and the Arabic subset font with their licences, the framed portrait (two sizes), project screenshots and logos, `social.jpg` (1200×630), `favicon.svg`, `robots.txt`, and `work/popshelf-demo.mp4` (785 KB, loaded only when someone opens the POP Shelf walkthrough tab). Not included: sources, tools, screenshots, recordings, notes, `.env`, databases, logs. Production build contains no `localhost`, `127.0.0.1` or preview wording (searched), and test hooks (`window.__preview`, `window.__cases`) are off unless `?testhooks` is added.
 
 ## Rollback
 1. Source checkpoints: this repository has local commits (`git log`); the release candidate is tagged `release-candidate-1`. Original site source: `C:\Users\welcome\Desktop\myportfolio` at commit `204be16` (clean working tree on 26 Oct 2026).
-2. Before deploying, record the live version: `npx wrangler@4.151.2 deployments list --name emran-portfolio` and note the current version id.
-3. Fast rollback: `npx wrangler@4.151.2 rollback <previous-version-id> --name emran-portfolio` (or Cloudflare dashboard → Workers → emran-portfolio → Deployments → roll back).
+2. The live version before any deployment is already recorded: `7915f07c-04eb-4317-8cf3-1571cf49258e` (2026-10-19). Re-run `npx wrangler@4.151.2 deployments list --name emran-portfolio` right before deploying in case it changed.
+3. Fast rollback: `npx wrangler@4.151.2 rollback 7915f07c-04eb-4317-8cf3-1571cf49258e --name emran-portfolio` (or Cloudflare dashboard → Workers → emran-portfolio → Deployments → roll back).
 4. Source rollback: from the original project run `npm ci && npm run deploy` at commit `204be16` (redeploys the bilingual site).
 5. After either, recheck `/`, `/work/sahra`, and both languages.
 
 ## After deploying (read-only checks)
-Open `/`, `/work/sahra` (deep link and refresh), the Top Vision / Sahra / Knightlight / GitHub links, `/social.jpg`, then paste the home URL into a link-preview tool to confirm the social card.
+Open `/`, `/?lang=ar`, `/work/sahra` and `/work/sahra?lang=ar` (deep link and refresh), the language switch, the Top Vision / Sahra / Knightlight / GitHub links, `/social.jpg`, then paste the home URL into a link-preview tool to confirm the social card.

@@ -1,5 +1,5 @@
 // Desktop walkthrough recording (1440x900): intro -> hero -> About -> Capabilities -> Work -> case study -> Approach -> Contact.
-const { chromium } = require("playwright"); const path = require("path"), fs = require("fs");
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const path = require("path"), fs = require("fs");
 const out = path.join(__dirname, "..", "recordings"); fs.mkdirSync(out, { recursive: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
@@ -26,7 +26,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await to(A.approach + 40, 2400, 600);
   await to(A.approach + 400, 2600, 1800);
   await to(A.contact, 2600, 1000);
-  await to(await p.evaluate(() => document.documentElement.scrollHeight), 1800, 2400);
-  const v = p.video(); await c.close(); fs.renameSync(await v.path(), path.join(out, "desktop-full-walkthrough.webm"));
+  await to(await p.evaluate(() => document.documentElement.scrollHeight), 1800, 1600);
+  // language switch: back to the top, switch, show the other language settle, then into About
+  await to(0, 3000, 900);
+  await p.click(".nav__end .lang-switch"); await wait(3200);
+  await to(A.about, 2600, 1800);
+  const v = p.video(); await c.close(); fs.renameSync(await v.path(), path.join(out, `desktop-${process.env.LANG_AR ? "ar" : "en"}-walkthrough.webm`));
   await b.close();
 })();

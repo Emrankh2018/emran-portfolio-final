@@ -1,5 +1,5 @@
 // Case-study dialog + reduced-motion screenshots (desktop).
-const { chromium } = require("playwright"); const path = require("path"), fs = require("fs");
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const path = require("path"), fs = require("fs");
 const out = path.join(__dirname, "..", "screenshots", "v3"); fs.mkdirSync(out, { recursive: true });
 const base = process.env.BASE || "http://127.0.0.1:5188"; const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {

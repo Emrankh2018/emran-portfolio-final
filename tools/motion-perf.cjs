@@ -1,6 +1,6 @@
 // Frame-timing and pin-stability sampling while scrolling the whole page with the real smooth-scroll path.
 // Headless Chromium uses software rendering, so absolute numbers are pessimistic; this detects stalls and jitter, not GPU smoothness.
-const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const fs = require("fs"), path = require("path");
 const base = process.env.BASE || "http://127.0.0.1:4173"; const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const b = await chromium.launch(); const out = [];

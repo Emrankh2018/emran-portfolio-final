@@ -1,0 +1,130 @@
+/* Language switch, directional glyphs, Arabic typography and right-to-left layout.
+   Imported after style.css and sections.css; every rule here either adds a shared component or overrides a physical-direction rule. */
+
+/* ---------- Arabic font: self-hosted subset, referenced only by the Arabic font stack, so English never downloads it ---------- */
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("/fonts/noto-sans-arabic-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+html[lang="ar"] { --font: "Outfit", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* ---------- shared: language switch, header end cluster, directional glyphs ---------- */
+.nav__end { display: flex; align-items: center; gap: 12px; justify-self: end; }
+.lang-switch {
+  min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(8, 9, 14, 0.35); color: var(--warm); font: 600 0.95rem/1 var(--font); cursor: pointer;
+  transition: border-color .25s, box-shadow .25s;
+}
+.lang-switch:hover { border-color: var(--ember); box-shadow: 0 0 22px rgba(241, 91, 67, 0.35); }
+.menu__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.menu .menu__row .pill { align-self: auto; }
+.arr { display: inline-block; }
+.stack li { unicode-bidi: plaintext; }
+@media (max-width: 899px) {
+  .nav { grid-template-columns: 1fr auto auto; gap: 10px; }
+  .nav__end .lang-switch { min-height: 46px; padding: 0 1rem; }
+}
+
+/* ---------- Arabic typography ---------- */
+html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; text-transform: none !important; }
+html[lang="ar"] body { line-height: 1.75; }
+html[lang="ar"] .display { line-height: 1.3; }
+html[lang="ar"] .hero .display { line-height: 1.22; }
+html[lang="ar"] .scene__name, html[lang="ar"] .contact__lead { line-height: 1.22; }
+html[lang="ar"] .contact__name { line-height: 1.05; }
+html[lang="ar"] .cap-card h3, html[lang="ar"] .step h3, html[lang="ar"] .mcard h4, html[lang="ar"] .case__id h2 { line-height: 1.35; }
+html[lang="ar"] .cap-card p:not(.cap-card__tag):not(.cap-card__proof), html[lang="ar"] .scene__facts dd, html[lang="ar"] .step > p,
+html[lang="ar"] .case__facts dd, html[lang="ar"] .exp__body p, html[lang="ar"] .scene__line, html[lang="ar"] .about__copy > p:not(.eyebrow) { line-height: 1.7; }
+html[lang="ar"] .eyebrow, html[lang="ar"] .cap-card__tag, html[lang="ar"] .scene__facts dt, html[lang="ar"] .case__facts dt,
+html[lang="ar"] .exp__label, html[lang="ar"] .step__practice span { font-size: .86rem; font-weight: 700; }
+html[lang="ar"] .stack li { font-size: .82rem; }
+html[lang="ar"] .m { padding-top: .12em; margin-top: -.12em; padding-bottom: .32em; margin-bottom: -.32em; }
+html[lang="ar"] .pill, html[lang="ar"] .chip { font-size: 1rem; }
+html[lang="ar"] .nav__links { font-size: 1.02rem; }
+html[lang="ar"] .nav__logo { font-size: 1.7rem; }
+
+/* ---------- right-to-left layout ---------- */
+html[dir="rtl"] .skip { left: auto; right: 12px; }
+html[dir="rtl"] .nav__links a::after { transform-origin: right; }
+html[dir="rtl"] .glow__a { left: auto; right: -30vmax; }
+html[dir="rtl"] .glow__b { right: auto; left: -50vmax; }
+html[dir="rtl"] .hero__copy { margin-left: 0; margin-right: calc(var(--pad) * -1); }
+@media (min-width: 900px) {
+  html[dir="rtl"] .hero__portrait { left: auto; right: calc(var(--pad) + 3vw); }
+}
+@media (max-width: 899px) {
+  html[dir="rtl"] .hero__copy { margin-right: 0; }
+  html[dir="rtl"] .device { transform: none; }
+  html[dir="rtl"] .steps__line { left: auto; right: 23px; }
+  html[dir="rtl"] .step { padding-left: 0; padding-right: 70px; }
+  html[dir="rtl"] .step__node { left: auto; right: 0; }
+  html[dir="rtl"] .steps__line i { transform-origin: 50% 0; }
+  html[dir="rtl"] .case__text { padding: 8px 18px 24px; }
+}
+html[dir="rtl"] .scene__facts div { padding-left: 0; border-left: 0; padding-right: 14px; border-right: 2px solid var(--accent); }
+html[dir="rtl"] .device { transform: perspective(1600px) rotateY(5deg) rotateX(1deg); }
+html[dir="rtl"].rm .device { transform: none; }
+html[dir="rtl"] .rail__item { text-align: right; }
+html[dir="rtl"] .rail__bar i, html[dir="rtl"] .steps__line i { transform-origin: 100% 50%; }
+html[dir="rtl"] .cap-card__proof span { margin-right: 0; margin-left: 2px; }
+html[dir="rtl"] .cap__path svg { transform: scaleX(-1); }
+html[dir="rtl"] .arr { transform: scaleX(-1); }
+html[dir="rtl"] .case__text { padding: 28px 8px 28px 32px; }
+html[dir="rtl"] .case__step { text-align: right; }
+html[dir="rtl"] .case__step--next { text-align: left; }
+html[dir="rtl"] .approach::before { left: auto; right: -20vw; }
+html[dir="rtl"] .contact__name { margin: 12vh -.04em 0 0; }
+html[dir="rtl"] .exp summary { text-align: right; }
+html[dir="rtl"] .mcard__actions { justify-content: flex-start; }
+
+/* ---------- Arabic sizing: Arabic glyphs read smaller than Latin at the same size, so body text steps up slightly ---------- */
+html[lang="ar"] .hero .display { font-size: clamp(2rem, 4.5vw, 5rem); }
+html[lang="ar"] .hero .lede { font-size: clamp(1.1rem, 1.35vw, 1.35rem); }
+html[lang="ar"] .about__copy > p:not(.eyebrow) { font-size: clamp(1.05rem, 1.25vw, 1.25rem); }
+html[lang="ar"] .cap-card h3 { font-size: 1.22rem; }
+html[lang="ar"] .cap-card p:not(.cap-card__tag):not(.cap-card__proof) { font-size: .94rem; }
+html[lang="ar"] .cap-card__tag { font-size: .8rem; }
+html[lang="ar"] .cap-card__proof, html[lang="ar"] .cap-card__proof button { font-size: .82rem; }
+html[lang="ar"] .scene__line { font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
+html[lang="ar"] .scene__facts dd { font-size: 1rem; }
+html[lang="ar"] .status { font-size: .92rem; }
+html[lang="ar"] .mcard__body > p, html[lang="ar"] .more__head p, html[lang="ar"] .lab__head p { font-size: 1.02rem; }
+html[lang="ar"] .exp__status { font-size: .95rem; }
+html[lang="ar"] .exp__body p { font-size: 1.05rem; }
+html[lang="ar"] .step > p { font-size: 1.02rem; }
+html[lang="ar"] .step__practice { font-size: .94rem !important; }
+html[lang="ar"] .case__facts dd { font-size: 1.08rem; }
+html[lang="ar"] .contact__text, html[lang="ar"] .work__lede { font-size: clamp(1.1rem, 1.3vw, 1.3rem); }
+@media (max-width: 899px) {
+  html[lang="ar"] .hero .display { font-size: clamp(2rem, 9vw, 3rem); }
+  html[lang="ar"] .about__copy > p:not(.eyebrow) { font-size: 1rem; }
+}
+html[lang="ar"] .scene__facts { gap: 10px; margin: 16px 0 14px; }
+html[lang="ar"] .scene__facts dd { font-size: .96rem; line-height: 1.6; }
+html[lang="ar"] .scene__line { margin-top: 8px; }
+html[lang="ar"] .scene__actions { margin-top: 16px; }
+html[lang="ar"] .scene .stack { margin-bottom: 12px; }
+@media (min-width: 900px) { html[lang="ar"] .scene { grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr); } }
+@media (min-width: 900px) and (max-height: 780px) {
+  html[lang="ar"] .scene__name { font-size: clamp(2.6rem, 5vw, 5rem); }
+  html[lang="ar"] .scene__line { font-size: 1.05rem; }
+  html[lang="ar"] .scene__facts { gap: 8px; margin: 12px 0 10px; }
+  html[lang="ar"] .scene__facts dd { font-size: .9rem; line-height: 1.5; }
+  html[lang="ar"] .scene .stack li { padding: 3px 10px; }
+  html[lang="ar"] .scene__actions { margin-top: 12px; }
+}
+@media (max-width: 899px) {
+  html[lang="ar"] .hero .display { line-height: 1.18; }
+  html[lang="ar"] .hero .lede { font-size: 1rem; line-height: 1.6; margin-top: 10px; }
+  html[lang="ar"] .hero .cta { margin-top: 14px; }
+  html[lang="ar"] .hero .eyebrow { margin-bottom: 6px; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  html[lang="ar"] .hero { --fh: min(30svh, 400px); }
+}
+/* small phones: keep the headline block clear of the portrait frame in English too */
+@media (max-width: 899px) and (max-height: 700px) { .hero { --fh: min(34svh, 400px); } }
+@media (max-width: 899px) and (max-height: 700px) { html[lang="ar"] .hero { --fh: min(30svh, 400px); } }

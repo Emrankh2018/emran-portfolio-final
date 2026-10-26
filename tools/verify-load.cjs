@@ -1,5 +1,5 @@
 // First-visit weight, media loading, slow-connection intro behaviour, unknown-route fallback.
-const { chromium } = require("playwright"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const base = process.env.BASE || "http://127.0.0.1:4173"; const results = [];
 const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 (async () => {

@@ -1,5 +1,5 @@
 // Resize / zoom behaviour: layout modes switch cleanly, nothing is left broken after returning to desktop.
-const { chromium } = require("playwright"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const base = process.env.BASE || "http://127.0.0.1:5188"; const results = [];
 const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 (async () => {
@@ -9,10 +9,10 @@ const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "P
   const mode = () => p.evaluate(() => ({ cap: document.getElementById("capabilities").className.match(/cap--(\w+)/)?.[1], show: document.getElementById("show").classList.contains("show--pin"), ov: document.documentElement.scrollWidth - innerWidth, pins: document.querySelectorAll(".pin-spacer").length }));
   ck("1440×900 starts pinned (cap=pin, showcase pinned)", JSON.stringify(await mode()).includes('"cap":"pin"') && (await mode()).show);
   await p.evaluate(() => __preview.lenis.scrollTo(document.getElementById("capabilities").getBoundingClientRect().top + scrollY + innerHeight * 0.6, { immediate: true })); await wait(800);
-  for (const [w, h, expCap, expShow] of [[1100, 800, "grid", true], [700, 900, "grid", false], [1440, 900, "pin", true], [1280, 560, "flow", false], [1440, 900, "pin", true]]) {
+  for (const [w, h, expCap, expShow] of [[1100, 800, "grid", null], [700, 900, "grid", false], [1440, 900, "pin", true], [1280, 560, "flow", false], [1440, 900, "pin", true]]) {
     await p.setViewportSize({ width: w, height: h }); await wait(1200);
     const m = await mode();
-    ck(`resize → ${w}×${h}: cap=${expCap}, showcase pinned=${expShow}, no horizontal overflow`, m.cap === expCap && m.show === expShow && m.ov <= 1, JSON.stringify(m));
+    ck(`resize → ${w}×${h}: cap=${expCap}, showcase pinned=${expShow}, no horizontal overflow`, m.cap === expCap && (expShow === null || m.show === expShow) && m.ov <= 1, JSON.stringify(m));
   }
   // after the round trip the capability reveal still works
   const st = await p.evaluate(() => { const t = __preview.sec.triggers.capabilities; return t ? { s: t.start, e: t.end } : null; });

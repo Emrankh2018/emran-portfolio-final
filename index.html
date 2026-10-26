@@ -7,8 +7,13 @@
   <meta name="description" content="Emran Khammash builds AI systems, automations and web applications that make everyday work flow better. Selected work, case studies and contact." />
   <meta name="theme-color" content="#08090E" />
   <link rel="canonical" href="https://emran-portfolio.omrankhammash.workers.dev/" />
+  <link rel="alternate" hreflang="en" href="https://emran-portfolio.omrankhammash.workers.dev/" />
+  <link rel="alternate" hreflang="ar" href="https://emran-portfolio.omrankhammash.workers.dev/?lang=ar" />
+  <link rel="alternate" hreflang="x-default" href="https://emran-portfolio.omrankhammash.workers.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Emran Khammash" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_AR" />
   <meta property="og:title" content="Emran Khammash — AI &amp; Automation Engineer" />
   <meta property="og:description" content="AI systems, automations and web applications that make everyday work flow better. Selected work and case studies from Doha, Qatar." />
   <meta property="og:url" content="https://emran-portfolio.omrankhammash.workers.dev/" />
@@ -23,11 +28,18 @@
   <link rel="preload" href="/fonts/outfit.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script>
-    /* Decide motion mode before first paint: reduced-motion (or ?static) gets the plain stacked layout. */
+    /* Before first paint: motion mode (reduced motion or ?static gets the plain stacked layout) and document language/direction
+       (?lang=ar), so Arabic never flashes as left-to-right English. The Arabic font is preloaded only for Arabic. */
     (function () {
       var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var st = /[?&]static\b/.test(location.search);
-      document.documentElement.classList.add(rm || st ? 'rm' : 'anim');
+      var root = document.documentElement;
+      root.classList.add(rm || st ? 'rm' : 'anim');
+      if (/[?&]lang=ar\b/.test(location.search)) {
+        root.lang = 'ar'; root.dir = 'rtl'; root.classList.add('is-ar');
+        var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+        l.href = '/fonts/noto-sans-arabic-subset.woff2'; document.head.appendChild(l);
+      }
       // failsafe: an intro overlay can never outlive a broken script
       setTimeout(function () { var i = document.getElementById('intro'); if (i) i.remove(); }, 9000);
     })();
@@ -35,39 +47,45 @@
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- Brief personal-name intro. Clears itself; any key/click skips. -->
   <div class="intro" id="intro" aria-hidden="true">
-    <span class="intro__word" id="introWord">Emran<i>.</i></span>
+    <span class="intro__word" id="introWord" data-i18n-html="intro.word">Emran<i>.</i></span>
   </div>
 
   <header class="nav" id="nav">
-    <a class="nav__logo" href="#home" data-nav="home" aria-label="Emran — home">Emran<i>.</i></a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#about" data-nav="about">About</a>
-      <a href="#capabilities" data-nav="capabilities">Capabilities</a>
-      <a href="#work" data-nav="work">Work</a>
-      <a href="#approach" data-nav="approach">Approach</a>
-      <a href="#contact" data-nav="contact">Contact</a>
+    <a class="nav__logo" href="#home" data-nav="home" data-i18n-html="logo" data-i18n-attr="aria-label:logo.aria" aria-label="Emran — home">Emran<i>.</i></a>
+    <nav class="nav__links" data-i18n-attr="aria-label:nav.primary" aria-label="Primary">
+      <a href="#home" data-nav="home" data-i18n="nav.home">Home</a>
+      <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
+      <a href="#capabilities" data-nav="capabilities" data-i18n="nav.capabilities">Capabilities</a>
+      <a href="#work" data-nav="work" data-i18n="nav.work">Work</a>
+      <a href="#approach" data-nav="approach" data-i18n="nav.approach">Approach</a>
+      <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <a class="pill nav__cta" href="#contact" data-nav="contact">Let’s talk</a>
-    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <div class="nav__end">
+      <button class="lang-switch" type="button" data-lang-switch lang="ar" data-i18n="lang.label" data-i18n-attr="aria-label:lang.aria" aria-label="العربية — switch the page to Arabic">العربية</button>
+      <a class="pill nav__cta" href="#contact" data-nav="contact" data-i18n="nav.talk">Let’s talk</a>
+    </div>
+    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-i18n-attr="aria-label:menu.open">
       <span></span><span></span>
     </button>
   </header>
 
-  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-    <nav aria-label="Mobile">
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#about" data-nav="about">About</a>
-      <a href="#capabilities" data-nav="capabilities">Capabilities</a>
-      <a href="#work" data-nav="work">Work</a>
-      <a href="#approach" data-nav="approach">Approach</a>
-      <a href="#contact" data-nav="contact">Contact</a>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-i18n-attr="aria-label:menu.aria" hidden>
+    <nav data-i18n-attr="aria-label:nav.mobile" aria-label="Mobile">
+      <a href="#home" data-nav="home" data-i18n="nav.home">Home</a>
+      <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
+      <a href="#capabilities" data-nav="capabilities" data-i18n="nav.capabilities">Capabilities</a>
+      <a href="#work" data-nav="work" data-i18n="nav.work">Work</a>
+      <a href="#approach" data-nav="approach" data-i18n="nav.approach">Approach</a>
+      <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <a class="pill" href="#contact" data-nav="contact">Let’s talk</a>
+    <div class="menu__row">
+      <a class="pill" href="#contact" data-nav="contact" data-i18n="nav.talk">Let’s talk</a>
+      <button class="lang-switch lang-switch--menu" type="button" data-lang-switch lang="ar" data-i18n="lang.label" data-i18n-attr="aria-label:lang.aria" aria-label="العربية — switch the page to Arabic">العربية</button>
+    </div>
   </div>
 
   <main id="main">
@@ -84,35 +102,35 @@
                  srcset="/img/portrait-original-720.webp 720w, /img/portrait-original-1122.webp 1122w"
                  sizes="(max-width: 899px) 70vw, 36vw"
                  width="1122" height="1402" decoding="async" fetchpriority="high"
-                 alt="Emran Khammash, AI and automation engineer" />
+                 alt="Emran Khammash, AI and automation engineer" data-i18n-attr="alt:hero.alt" />
           </figure>
         </div>
         <div class="hero__copy" id="heroCopy">
-          <p class="eyebrow"><span class="m"><span>Doha, Qatar</span></span></p>
+          <p class="eyebrow"><span class="m"><span data-i18n="hero.eyebrow">Doha, Qatar</span></span></p>
           <h1 id="heroTitle" class="display">
-            <span class="m"><span>Hi, I’m Emran<i>.</i></span></span>
-            <span class="m"><span class="accent">AI &amp; Automation</span></span>
-            <span class="m"><span class="accent">Engineer</span></span>
+            <span class="m"><span data-i18n-html="hero.h1a">Hi, I’m Emran<i>.</i></span></span>
+            <span class="m"><span data-i18n-html="hero.h1b"><span class="accent">AI &amp; Automation</span></span></span>
+            <span class="m"><span data-i18n-html="hero.h1c"><span class="accent">Engineer</span></span></span>
           </h1>
-          <p class="lede m"><span>I build AI systems, automations, and web applications that make everyday work flow better.</span></p>
+          <p class="lede m"><span data-i18n="hero.lede">I build AI systems, automations, and web applications that make everyday work flow better.</span></p>
           <div class="cta m"><span>
-            <a class="pill pill--solid" href="#work" data-nav="work">View my work</a>
-            <a class="pill" href="#contact" data-nav="contact">Let’s talk</a>
+            <a class="pill pill--solid" href="#work" data-nav="work" data-i18n="hero.cta1">View my work</a>
+            <a class="pill" href="#contact" data-nav="contact" data-i18n="nav.talk">Let’s talk</a>
           </span></div>
         </div>
-        <a class="scrollcue" href="#about" data-nav="about" aria-label="Scroll to About"><span></span></a>
+        <a class="scrollcue" href="#about" data-nav="about" aria-label="Scroll to About" data-i18n-attr="aria-label:hero.cue"><span></span></a>
       </section>
 
       <!-- About state -->
       <section class="about" id="about" aria-labelledby="aboutTitle">
         <div class="about__card" id="aboutCard">
           <figure class="frame"><img src="/img/portrait-original-720.webp" width="720" height="900" decoding="async" alt="" /></figure>
-                  </div>
+        </div>
         <div class="about__copy" id="aboutCopy">
-          <p class="eyebrow">About me</p>
-          <h2 id="aboutTitle" class="display display--md">AI systems, built for <span class="accent">real work.</span></h2>
-          <p>I’m Emran Khammash, an AI &amp; Automation Engineer based in Doha. I design and build AI systems, intelligent agents, business automations, and full-stack web applications.</p>
-          <p>My work connects interfaces, services, and data into practical products, from bilingual websites to automated workflows. I take projects from understanding the problem through design, implementation, and testing, with a focus on clear decisions, intuitive experiences, and dependable systems.</p>
+          <p class="eyebrow" data-i18n="about.eyebrow">About me</p>
+          <h2 id="aboutTitle" class="display display--md" data-i18n-html="about.title">AI systems, built for <span class="accent">real work.</span></h2>
+          <p data-i18n-html="about.p1">I’m Emran Khammash, an AI &amp; Automation Engineer based in Doha. I design and build AI systems, intelligent agents, business automations, and full-stack web applications.</p>
+          <p data-i18n-html="about.p2">My work connects interfaces, services, and data into practical products, from bilingual websites to automated workflows. I take projects from understanding the problem through design, implementation, and testing, with a focus on clear decisions, intuitive experiences, and dependable systems.</p>
         </div>
       </section>
     </div>
@@ -122,8 +140,8 @@
       <div class="cap__stage" id="capStage">
         <div class="cap__glow" aria-hidden="true"></div>
         <div class="cap__head">
-          <p class="eyebrow">What I build</p>
-          <h2 id="capTitle" class="display display--md">Connected thinking. <span class="accent">Useful systems.</span></h2>
+          <p class="eyebrow" data-i18n="cap.eyebrow">What I build</p>
+          <h2 id="capTitle" class="display display--md" data-i18n-html="cap.title">Connected thinking. <span class="accent">Useful systems.</span></h2>
         </div>
         <div class="cap__path" id="capPath">
           <svg viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -144,29 +162,29 @@
     <!-- Selected work -->
     <section class="work" id="work" aria-labelledby="workTitle">
       <div class="work__intro">
-        <p class="eyebrow">Selected work</p>
-        <h2 id="workTitle" class="display display--md">Built around <span class="accent">real problems.</span></h2>
-        <p class="work__lede">Client work, personal products and open-source tools. The decisions behind the interface matter as much as the interface itself.</p>
+        <p class="eyebrow" data-i18n="work.eyebrow">Selected work</p>
+        <h2 id="workTitle" class="display display--md" data-i18n-html="work.title">Built around <span class="accent">real problems.</span></h2>
+        <p class="work__lede" data-i18n="work.lede">Client work, personal products and open-source tools. The decisions behind the interface matter as much as the interface itself.</p>
       </div>
       <div class="show" id="show">
         <div class="show__glow" id="showGlow" aria-hidden="true"></div>
-        <nav class="show__rail" id="showRail" aria-label="Featured projects"></nav>
+        <nav class="show__rail" id="showRail" aria-label="Featured projects" data-i18n-attr="aria-label:show.aria"></nav>
         <div class="show__scenes" id="showScenes"></div>
       </div>
       <div class="more" id="more">
         <div class="more__head">
-          <h3 class="more__title">More selected work</h3>
-          <p>Smaller products and open-source tools, each with a full case study.</p>
+          <h3 class="more__title" data-i18n="more.title">More selected work</h3>
+          <p data-i18n="more.text">Smaller products and open-source tools, each with a full case study.</p>
         </div>
         <div class="more__grid" id="moreGrid"></div>
       </div>
       <div class="lab" id="lab">
         <div class="lab__head">
           <div>
-            <h3 class="more__title">Experiments &amp; studies</h3>
-            <p>Academic work, prototypes and personal tools, labelled by what they are. None is a client product.</p>
+            <h3 class="more__title" data-i18n-html="lab.title">Experiments &amp; studies</h3>
+            <p data-i18n="lab.text">Academic work, prototypes and personal tools, labelled by what they are. None is a client product.</p>
           </div>
-          <div class="chips" id="labChips" role="group" aria-label="Filter experiments"></div>
+          <div class="chips" id="labChips" role="group" aria-label="Filter experiments" data-i18n-attr="aria-label:lab.filter"></div>
         </div>
         <div class="lab__list" id="labList"></div>
       </div>
@@ -175,8 +193,8 @@
     <!-- Approach -->
     <section class="approach" id="approach" aria-labelledby="approachTitle">
       <div class="approach__head">
-        <p class="eyebrow">From question to working software</p>
-        <h2 id="approachTitle" class="display display--md">A clear path through <span class="accent">the complexity.</span></h2>
+        <p class="eyebrow" data-i18n="approach.eyebrow">From question to working software</p>
+        <h2 id="approachTitle" class="display display--md" data-i18n-html="approach.title">A clear path through <span class="accent">the complexity.</span></h2>
       </div>
       <div class="steps" id="steps">
         <div class="steps__line" aria-hidden="true"><i id="stepsFill"></i></div>
@@ -187,25 +205,25 @@
     <!-- Contact + footer -->
     <section class="contact" id="contact" aria-labelledby="contactTitle">
       <div class="contact__glow" aria-hidden="true"></div>
-      <p class="eyebrow">Contact</p>
-      <h2 id="contactTitle" class="contact__lead">Have a product, workflow or idea that needs <span class="accent">careful engineering?</span></h2>
-      <p class="contact__text">Send a short note about what you are building and what makes it difficult.</p>
+      <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+      <h2 id="contactTitle" class="contact__lead" data-i18n-html="contact.lead">Have a product, workflow or idea that needs <span class="accent">careful engineering?</span></h2>
+      <p class="contact__text" data-i18n="contact.text">Send a short note about what you are building and what makes it difficult.</p>
       <div class="contact__actions">
-        <a class="pill pill--solid pill--lg" id="mailLink" href="mailto:emrankhammash@gmail.com?subject=Project%20conversation">Email Emran</a>
-        <button class="pill pill--lg" id="copyMail" type="button" aria-describedby="mailAddr">Copy email address</button>
-        <a class="pill pill--lg" href="https://github.com/Emrankh2018" target="_blank" rel="noopener">GitHub profile</a>
+        <a class="pill pill--solid pill--lg" id="mailLink" href="mailto:emrankhammash@gmail.com?subject=Project%20conversation" data-i18n="contact.email">Email Emran</a>
+        <button class="pill pill--lg" id="copyMail" type="button" aria-describedby="mailAddr" data-i18n="contact.copy">Copy email address</button>
+        <a class="pill pill--lg" href="https://github.com/Emrankh2018" target="_blank" rel="noopener" data-i18n="contact.github">GitHub profile</a>
       </div>
-      <p class="contact__addr"><span id="mailAddr">emrankhammash@gmail.com</span><span class="sr-only" role="status" id="copyStatus"></span></p>
-      <p class="contact__name" aria-hidden="true"><span class="m"><span>Emran</span></span><span class="m"><span>Khammash<i>.</i></span></span></p>
+      <p class="contact__addr"><span id="mailAddr" dir="ltr">emrankhammash@gmail.com</span><span class="sr-only" role="status" id="copyStatus"></span></p>
+      <p class="contact__name" aria-hidden="true"><span class="m"><span data-i18n-html="contact.name1">Emran</span></span><span class="m"><span data-i18n-html="contact.name2">Khammash<i>.</i></span></span></p>
       <footer class="foot">
-        <p>© 2026 Emran Khammash · Doha, Qatar</p>
-        <nav aria-label="Footer">
-          <a href="#about" data-nav="about">About</a>
-          <a href="#capabilities" data-nav="capabilities">Capabilities</a>
-          <a href="#work" data-nav="work">Work</a>
-          <a href="#approach" data-nav="approach">Approach</a>
+        <p data-i18n="foot.copy">© 2026 Emran Khammash · Doha, Qatar</p>
+        <nav aria-label="Footer" data-i18n-attr="aria-label:nav.footer">
+          <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
+          <a href="#capabilities" data-nav="capabilities" data-i18n="nav.capabilities">Capabilities</a>
+          <a href="#work" data-nav="work" data-i18n="nav.work">Work</a>
+          <a href="#approach" data-nav="approach" data-i18n="nav.approach">Approach</a>
         </nav>
-        <button class="foot__top" type="button" data-nav="home">Back to top <span aria-hidden="true">↑</span></button>
+        <button class="foot__top" type="button" data-nav="home" data-i18n-html="foot.top">Back to top <span aria-hidden="true">↑</span></button>
       </footer>
     </section>
   </main>

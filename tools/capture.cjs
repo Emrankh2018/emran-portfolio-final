@@ -1,6 +1,6 @@
 // Browser checks + screenshots for the opening prototype.
 // Run: NODE_PATH="$(npm root -g)" node tools/capture.cjs [baseUrl]
-const { chromium } = require("playwright");
+const { chromium } = require("playwright"); require("./lang-patch.cjs");
 const fs = require("fs");
 const path = require("path");
 

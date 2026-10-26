@@ -1,6 +1,6 @@
 // Regression: capability cards must never overlap the heading or each other, and must be fully on screen when revealed.
 // Checks start / middle / end of the reveal in every layout mode. Run: NODE_PATH="$(npm root -g)" node tools/regress-caps.cjs [baseUrl]
-const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const fs = require("fs"), path = require("path");
 const base = process.argv[2] || "http://127.0.0.1:5188"; const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 const sizes = [[1440, 900], [1280, 800], [1466, 734], [1280, 640], [1280, 520], [1200, 720], [1024, 768], [820, 1180], [390, 844], [360, 640]];

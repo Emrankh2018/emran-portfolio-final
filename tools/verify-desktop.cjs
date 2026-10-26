@@ -1,6 +1,6 @@
 // Functional desktop verification: navigation, active states, case studies, filters, contact, keyboard. No emails are sent.
 // Run: NODE_PATH="$(npm root -g)" node tools/verify-desktop.cjs   (dev server on :5188)
-const { chromium } = require("playwright"); const fs = require("fs"), path = require("path");
+const { chromium } = require("playwright"); require("./lang-patch.cjs"); const fs = require("fs"), path = require("path");
 const base = process.env.BASE || "http://127.0.0.1:5188"; const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 (async () => {
@@ -66,8 +66,8 @@ const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); 
     ck(L + "experiment expands", await p.evaluate(() => document.querySelector(".exp").open));
 
     await p.evaluate(() => { __preview.lenis.scrollTo(document.getElementById("capabilities").getBoundingClientRect().top + scrollY + innerHeight * 1.2, { immediate: true }); }); await wait(1500);
-    await p.click('.cap-card [data-exp="AI Document Explainer"]'); await wait(2200);
-    ck(L + "capability chip scrolls to + opens the experiment", await p.evaluate(() => [...document.querySelectorAll(".exp")].find((e) => e.querySelector(".exp__name").textContent === "AI Document Explainer").open));
+    await p.click('.cap-card [data-exp="doc-explainer"]'); await wait(2200);
+    ck(L + "capability chip scrolls to + opens the experiment", await p.evaluate(() => [...document.querySelectorAll(".exp")].find((e) => e.dataset.id === "doc-explainer").open));
 
     // ---- release-pass additions ----
     await p.goto(base + "/work/sahra?nointro&testhooks"); await wait(2200);
