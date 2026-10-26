@@ -1,6 +1,6 @@
 # Deployment candidate: Emran Khammash portfolio
 
-Status: **prepared, not deployed.** Nothing here has been published, pushed or pointed at DNS. Each command below needs the owner's explicit go-ahead.
+Status: **deployed 2026-10-27** to worker `emran-portfolio` (version `7ce1f1a9-108e-4ab6-a403-7d40a1158165`, replacing `7915f07c-04eb-4317-8cf3-1571cf49258e`). Source: private repo `Emrankh2018/emran-portfolio-final`. Native Arabic read still pending. Rollback: see below.
 
 ## Target (verified read-only on 26 Oct 2026, nothing written)
 - Host: Cloudflare Workers with static assets, Free plan, no database, no paid API, no domain purchase.
