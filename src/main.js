@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const root = document.documentElement;
+const hooks = import.meta.env.DEV || new URLSearchParams(location.search).has("testhooks"); // test hooks are off in production
 const animated = root.classList.contains("anim"); // false => reduced motion / ?static: plain stacked layout
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -44,7 +45,7 @@ function scrollToEl(el, { offset = 0 } = {}) { scrollToY(yOf(el) - offset); }
 
 function go(id) {
   scrollToY(targetY(id));
-  history.replaceState(null, "", "#" + id);
+  history.replaceState(null, "", "/" + location.search + "#" + id);
 }
 
 $$("[data-nav]").forEach((a) =>
@@ -189,7 +190,16 @@ if (animated) {
     enter.progress(1);
     root.classList.add("ready");
   } else {
-    const it = gsap.timeline({ onComplete: finishIntro });
+    // Hold the wordmark until the hero photograph and font are ready (max 3 s), so a slow connection never reveals an empty frame.
+    const ready = Promise.race([
+      Promise.all([
+        portraitImg.complete ? Promise.resolve() : new Promise((r) => { portraitImg.onload = portraitImg.onerror = r; }),
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+      ]),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]);
+    const it = gsap.timeline({ paused: true, onComplete: finishIntro });
+    ready.then(() => it.play());
     it.fromTo(introWord, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" })
       .to(introWord, { duration: 0.3 })
       .to(introWord, { opacity: 0, duration: 0.3, ease: "power2.in" })
@@ -206,7 +216,7 @@ if (animated) {
   const sec = initSections({ animated: true, lenis, scrollToEl });
   lenis.on("scroll", updateCurrent);
   ScrollTrigger.addEventListener("refresh", updateCurrent);
-  window.__preview = { st: pinST, tl, lenis, sec, go };
+  if (hooks) window.__preview = { st: pinST, tl, lenis, sec, go };
 }
 
 /* ------------------------------------------------------------ case studies + deep links */
@@ -215,7 +225,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-case]");
   if (b) cases.open(b.dataset.case, b);
 });
-window.__cases = cases;
+if (hooks) window.__cases = cases;
 
 const hash = location.hash.replace("#", "");
 const startAt = () => {
@@ -223,4 +233,4 @@ const startAt = () => {
   if (slug) { scrollToY(targetY("work"), true); cases.open(slug, null, { push: false }); }
   else if (secEl[hash] && hash !== "home") go(hash);
 };
-if (location.hash) setTimeout(startAt, animated && !new URLSearchParams(location.search).has("nointro") ? 3400 : 700);
+if (location.hash || cases.fromHash()) setTimeout(startAt, animated && !new URLSearchParams(location.search).has("nointro") ? 3400 : 700);

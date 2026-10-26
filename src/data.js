@@ -11,7 +11,8 @@ export const projects = [
     kind: "client",
     category: "Client work · Commerce",
     line: "A bilingual storefront, with the operational thinking behind it.",
-    status: "Client website · dated delivery evidence",
+    badge: "Live client website · Arabic and English",
+    status: "Client website · delivery recorded in the 18 October 2026 handoff",
     stack: ["React", "TypeScript", "TanStack Start", "PostgreSQL", "Docker"],
     logo: "/work/topvision-logo.png",
     accent: "#c99a5b",
@@ -36,7 +37,8 @@ export const projects = [
     kind: "product",
     category: "Personal project · Interactive commerce demo",
     line: "A shop that behaves like a display shelf.",
-    status: "Local full-stack demo · not deployed",
+    badge: "Interactive demo · runs locally",
+    status: "Local full-stack demo · not deployed · no payments taken",
     stack: ["React", "TypeScript", "Vite", "Tailwind", "GSAP", "Three.js", "Hono", "SQLite", "Zod"],
     accent: "#ff6b3d",
     images: [
@@ -63,7 +65,8 @@ export const projects = [
     kind: "product",
     category: "Personal product · Recommendations",
     line: "Less searching. A more considered shortlist for movie night.",
-    status: "Personal product · recommendation refinement ongoing",
+    badge: "Public preview · recommendations still being refined",
+    status: "Public preview live · newer local recommendation engine still being refined",
     stack: ["React", "TypeScript", "Vite", "Cloudflare Workers", "TMDB"],
     logo: "/work/sahra-logo.svg",
     accent: "#b4324a",
@@ -88,7 +91,8 @@ export const projects = [
     kind: "product",
     category: "Personal product · Chess learning",
     line: "Chess practice that suits a beginner and a classroom.",
-    status: "In development · puzzle trainer deployed",
+    badge: "In development · live app available",
+    status: "In development · live app available · courses still being reviewed",
     stack: ["React", "TypeScript", "Vite", "chess.js", "react-chessboard", "Zustand"],
     accent: "#e8a33d",
     images: [{ src: "/work/knightlight.webp", label: "Home", alt: "Knightlight home screen with level, streak and review cards" }],
@@ -96,11 +100,11 @@ export const projects = [
       "Beginners need regular, structured practice, and teachers need something they can use in a lesson without setting up accounts for every student.",
     role: "Product direction, React and TypeScript development, the practice engine and the lesson-content format.",
     solution:
-      "A static web app with local player profiles, a puzzle trainer, spaced review, XP and streaks, a worker-based practice engine and a PGN-based lesson format for authoring beginner courses.",
+      "A static web app with local player profiles, a puzzle trainer, courses and lessons, spaced review, XP and streaks, a teacher analysis board, play against a bot and a local students area, plus a PGN-based lesson format for authoring courses.",
     decision:
       "Keep profiles, progress and backups on the device. Classroom use then needs no account service, and no student records have to leave the machine.",
     result:
-      "The puzzle trainer is deployed; courses, lessons and teacher tools are still being built. An internal audit on 19 October 2026 listed backup-import and extreme-value issues to fix before any classroom release, so it is presented as in development. Puzzles come from the Lichess open database (CC0).",
+      "Checked read-only on 26 October 2026, the live app opens puzzles, courses, a teacher analysis board, bot play and a local students area. The courses are marked as still being checked, and an internal audit on 19 October 2026 listed issues to fix before any classroom release; which of those are resolved in the live version has not been verified. Knightlight is therefore shown as in development, not as a finished classroom product. Puzzles come from the Lichess open database (CC0).",
     links: [{ label: "Open the live app", url: "https://knightlight.omrankhammash.workers.dev/" }],
   },
   {
@@ -109,7 +113,8 @@ export const projects = [
     kind: "open",
     category: "Open source · Agent evaluation",
     line: "An agent score should come with an explanation.",
-    status: "Open source · v0.1.0",
+    badge: "Open source · v0.1.0",
+    status: "Open source · v0.1.0 · fictional example traces",
     stack: ["Python", "Streamlit", "pytest", "GitHub Actions"],
     accent: "#4f7ac7",
     images: [{ src: "/work/agentcheck.webp", label: "Dashboard", alt: "AgentCheck dashboard showing a fictional delayed-parcel scenario with 100 of 100 score" }],
@@ -130,6 +135,7 @@ export const projects = [
     kind: "open",
     category: "Open source · Data quality",
     line: "Understand a dataset before deciding what to change.",
+    badge: "Open source · in development",
     status: "Open source · release verification pending",
     stack: ["Python", "pandas", "Streamlit", "pytest"],
     accent: "#2f9d8f",
@@ -194,10 +200,10 @@ export const experiments = [
 ];
 
 export const capabilities = [
-  { tag: "Web products & commerce", title: "Storefronts that run on solid ground", text: "Bilingual shops, admin tools and checkout flows, designed with the data and operations behind them in mind.", proof: [["Top Vision", "top-vision"], ["POP Shelf", "pop-shelf"], ["Sahra", "sahra"]] },
-  { tag: "AI tools & assistants", title: "Assistants with clear boundaries", text: "Tools that say what they know and hand off when they should. The assistants shown here are demonstrations, not production deployments.", proof: [["Document Explainer", "exp:AI Document Explainer"], ["WhatsApp agent demo", "exp:AI WhatsApp Business Agent"]] },
-  { tag: "Automations & integrations", title: "Connected systems, careful edges", text: "Join the services a business already uses, and handle the exceptions as carefully as the happy path.", proof: [["Top Vision data cutover", "top-vision"], ["Sahra catalog integration", "sahra"]] },
-  { tag: "Data & evaluation", title: "Results you can inspect", text: "Explainable evaluation, data profiling and explicit rules that can be tested, instead of scores nobody can explain.", proof: [["AgentCheck", "agentcheck"], ["DataSentry", "datasentry"]] },
+  { tag: "Web products & commerce", title: "Storefronts that run on solid ground", text: "Bilingual shops, admin tools and checkout flows, built with the data and operations behind them in mind.", proof: [["Top Vision", "top-vision"], ["POP Shelf", "pop-shelf"], ["Sahra", "sahra"]] },
+  { tag: "AI tools & assistants", title: "Assistants with clear boundaries", text: "Tools that say what they know and hand off when they should. These are demonstrations, not production deployments.", proof: [["Document Explainer", "exp:AI Document Explainer"], ["WhatsApp agent demo", "exp:AI WhatsApp Business Agent"]] },
+  { tag: "Automations & integrations", title: "Connected systems, careful edges", text: "Join the services a business already uses, and handle the exceptions as carefully as the normal path.", proof: [["Top Vision data cutover", "top-vision"], ["Sahra catalog integration", "sahra"]] },
+  { tag: "Data & evaluation", title: "Results you can inspect", text: "Explainable evaluation, data profiling and explicit rules that can be tested.", proof: [["AgentCheck", "agentcheck"], ["DataSentry", "datasentry"]] },
 ];
 
 export const approach = [

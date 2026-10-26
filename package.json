@@ -1,11 +1,13 @@
 {
   "name": "emran-portfolio-redesign",
   "version": "1.0.0",
-  "description": "Opening-section prototype (local preview only)",
+  "description": "Emran Khammash portfolio: desktop and mobile candidate (not deployed)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy:check": "npm run build && npx --yes wrangler@4.151.2 deploy --dry-run",
+    "deploy": "npm run build && npx --yes wrangler@4.151.2 deploy"
   },
   "keywords": [],
   "author": "",

@@ -6,7 +6,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const b = await chromium.launch();
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: out, size: { width: 1440, height: 900 } } });
   const p = await c.newPage();
-  await p.goto("http://127.0.0.1:5188/"); await wait(4200);
+  await p.goto((process.env.BASE || "http://127.0.0.1:4173") + "/?testhooks"); await wait(4200);
   const to = async (y, ms = 2600, hold = 900) => { await p.evaluate(([y, d]) => __preview.lenis.scrollTo(y, { duration: d / 1000, easing: (t) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 }), [y, ms]); await wait(ms + hold); };
   const g = (id) => p.evaluate((id) => document.getElementById(id).getBoundingClientRect().top + scrollY, id);
   const A = { about: await p.evaluate(() => __preview.st.end), cap: await g("capabilities"), work: await g("work"), show: await g("show"), more: await g("more"), lab: await g("lab"), approach: await g("approach"), contact: await g("contact") };

@@ -26,16 +26,17 @@ async function run(browser, label, ctxOpts, { reduced = false } = {}) {
 
   // ---- intro (animated runs only)
   if (!reduced) {
-    await page.goto(base + "/");
-    await wait(900);
+    // Event-driven (not a fixed sleep after load): the old "present at 0.9 s" check raced slow page loads.
+    await page.goto(base + "/?testhooks", { waitUntil: "commit" });
+    const present = await page.waitForSelector("#intro", { state: "attached", timeout: 5000 }).then(() => true).catch(() => false);
+    check(`${label}: intro overlay appears`, present);
+    await wait(700);
     await page.screenshot({ path: path.join(out, `${label}-0-intro.png`) });
-    const introHere = await page.$("#intro");
-    check(`${label}: intro overlay present at 0.9s`, !!introHere);
-    await wait(2600);
-    check(`${label}: intro removed by ~3.5s`, !(await page.$("#intro")));
+    const t = await page.waitForFunction(() => (document.getElementById("intro") ? false : performance.now()), null, { timeout: 12000 }).then((h) => h.jsonValue()).catch(() => null);
+    check(`${label}: intro clears itself (page time ${t && Math.round(t)} ms, limit 6000)`, t !== null && t < 6000);
     await wait(800);
   } else {
-    await page.goto(base + "/");
+    await page.goto(base + "/?testhooks");
     await wait(800);
     check(`${label}: no intro in reduced motion`, !(await page.$("#intro")) || !(await page.isVisible("#intro")));
   }
@@ -91,7 +92,7 @@ async function run(browser, label, ctxOpts, { reduced = false } = {}) {
   }
 
   // ---- keyboard
-  await page.goto(base + "/?nointro" + (reduced ? "" : ""));
+  await page.goto(base + "/?nointro&testhooks" + (reduced ? "" : ""));
   await wait(900);
   await page.keyboard.press("Tab");
   const first = await page.evaluate(() => document.activeElement.className + "|" + document.activeElement.textContent.trim().slice(0, 20));
@@ -104,7 +105,7 @@ async function run(browser, label, ctxOpts, { reduced = false } = {}) {
 
   // ---- mobile menu
   if (vw < 900) {
-    await page.goto(base + "/?nointro"); await wait(900);
+    await page.goto(base + "/?nointro&testhooks"); await wait(900);
     await page.click("#burger"); await wait(300);
     await page.screenshot({ path: path.join(out, `${label}-5-menu.png`) });
     check(`${label}: menu opens`, await page.isVisible("#menu"));
@@ -124,7 +125,7 @@ async function run(browser, label, ctxOpts, { reduced = false } = {}) {
     check(`${label}: menu → About scrolls`, sy > 100, `scrollY ${sy} / end ${endY}`);
     check(`${label}: menu closed after navigation`, !(await page.isVisible("#menu")));
   } else if (!reduced) {
-    await page.goto(base + "/?nointro"); await wait(900);
+    await page.goto(base + "/?nointro&testhooks"); await wait(900);
     await page.click('.nav__links a[data-nav="about"]'); await wait(2400);
     const sy = await page.evaluate(() => scrollY), e = await page.evaluate(() => window.__preview.st.end);
     check(`${label}: nav About link lands at About state`, Math.abs(sy - e) < 6, `scrollY ${sy} end ${e}`);

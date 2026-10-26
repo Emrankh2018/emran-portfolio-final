@@ -1,37 +1,29 @@
-# Emran portfolio redesign: complete desktop candidate (local preview only)
+# Emran Khammash portfolio: release candidate (not deployed)
 
-Not deployed, not published. The original portfolio (`C:\Users\welcome\Desktop\myportfolio`) is read-only reference and untouched.
+English desktop and mobile candidate of the redesigned portfolio. The original (`C:\Users\welcome\Desktop\myportfolio`) is read-only reference and untouched. Arabic is not implemented in this candidate; see `DEPLOY.md` and `AUDIT-LEDGER.md`.
 
-## View it
+## Run it
 ```
 cd E:\AI-HQ\Projects\emran-portfolio-redesign
-npm install        # first time only (gsap, lenis, vite)
-npm run dev        # http://127.0.0.1:5188/
+npm ci                          # locked dependencies: gsap, lenis, vite
+npm run dev                     # http://127.0.0.1:5188/   (development server)
+npm run build && npm run preview   # http://127.0.0.1:4173/  (production build, what would be deployed)
 ```
-- `/` full intro, `/?nointro` skip intro, `/?static` reduced-motion layout (no pins, no scrub).
-- Deep links: `/#about`, `/#work`, `/#approach`, `/#contact`, and `/#/work/<slug>` for a case study (top-vision, pop-shelf, sahra, knightlight, agentcheck, datasentry).
-- Production check: `npm run build && npm run preview`.
+`/?nointro` skips the intro, `/?static` shows the reduced-motion layout, `/?testhooks` exposes `window.__preview` and `window.__cases` for the test scripts (off by default in production). Case studies: `/work/top-vision`, `/work/pop-shelf`, `/work/sahra`, `/work/knightlight`, `/work/agentcheck`, `/work/datasentry`.
 
-## Structure
-| Section | What it is | Files |
-|---|---|---|
-| Intro, hero, About | Approved framed-photograph opening; one portrait travels into About | `src/main.js`, `src/style.css` |
-| Capabilities | Four glowing cards revealed along a dotted path (pinned, scrubbed) | `src/sections.js`, `src/data.js` |
-| Work | Pinned 3-scene showcase (Top Vision, POP Shelf, Sahra) with snap and rail; "More selected work" (Knightlight, AgentCheck, DataSentry); filterable experiments | `src/sections.js` |
-| Case studies | `<dialog>` with hash routes, image/video tabs, prev/next, focus return | `src/cases.js` |
-| Approach | Four connected steps on a dotted line that fills with scroll | `src/sections.js` |
-| Contact + footer | Oversized name, `mailto`, copy-address, GitHub, back to top | `index.html`, `src/sections.css` |
+## Layout
+`index.html` (markup, metadata) · `src/main.js` (intro, hero, About transition, navigation, routing) · `src/sections.js` (capabilities, work, approach, contact motion and layout modes) · `src/cases.js` (case-study dialog and routes) · `src/data.js` (all project/experiment/capability copy) · `src/style.css`, `src/sections.css` · `public/` (images, font, favicon, social card, walkthrough video) · `wrangler.jsonc`, `DEPLOY.md` (deployment candidate) · `AUDIT-LEDGER.md` (findings, fixes, verification) · `tools/` (checks and capture scripts).
 
-All content lives in `src/data.js`. Sources: original `src/projects.ts` and `docs/PROJECT-EVIDENCE.md`, the POP Shelf public README, Knightlight PROGRESS/AUDIT_REPORT (2026-10-19), and the 2026-10-26 brief.
+## Checks (need a server; set `BASE` for the production preview)
+```
+set BASE=http://127.0.0.1:4173
+node tools/verify-desktop.cjs      node tools/verify-mobile-a11y.cjs
+node tools/regress-caps.cjs        node tools/regress-scenes.cjs
+node tools/verify-resize.cjs       node tools/verify-reduced.cjs
+node tools/verify-load.cjs         node tools/capture.cjs %BASE%
+node tools/motion-perf.cjs         node tools/tour2.cjs 1440 900 desktop %BASE%
+```
+(Run with `NODE_PATH` pointing at the global Playwright install: `$(npm root -g)`.)
 
-## Content guardrails applied
-- Top Vision: dated delivery evidence only; payment and sign-in not claimed. POP Shelf: local demo, no public link (walkthrough video included). Sahra: refinement ongoing, no accuracy claim. Knightlight: "in development", audit noted. AgentCheck: v0.1.0, fictional examples. DataSentry: release verification pending.
-- Experiments: VetEase credited to Emran Khammash and Omar Anouti (academic). WhatsApp agent and Document Explainer labelled prototypes with scaffolds. Build Checkpoint and the spreadsheet dashboard labelled tools/experiments.
-- Held (not enough confirmed source): Pixel Cat, Spidey Pomodoro, a Rabt studio mention.
-
-## Checks (dev server running)
-- `NODE_PATH="$(npm root -g)" node tools/verify-desktop.cjs`: navigation, active states, six case studies, deep link, back button, filters, contact, images (1440×900 and 1280×800).
-- `tools/capture.cjs` is the older opening/mobile/reduced-motion suite. `tools/tour.cjs`, `tools/shots*.cjs`, `tools/record-walkthrough.cjs` make screenshots and the recording.
-
-## Not done
-Mobile refinement (basic stacking only, not QA'd), the Arabic version of the redesign, talking video and sound.
+## Source rules
+Project facts come from the original `src/projects.ts` and `docs/PROJECT-EVIDENCE.md`, the POP Shelf public README, Knightlight's progress/audit notes plus a read-only look at its live app, and the 26 Oct 2026 brief. Prototype, local, academic and in-development labels are part of the content; do not remove them to strengthen copy.

@@ -3,18 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Emran Khammash — AI &amp; Automation Engineer (redesign preview)</title>
-  <meta name="description" content="Opening-section prototype for the Emran Khammash portfolio redesign. Local preview only." />
-  <meta name="robots" content="noindex" />
+  <title>Emran Khammash — AI &amp; Automation Engineer in Doha</title>
+  <meta name="description" content="Emran Khammash builds AI systems, automations and web applications that make everyday work flow better. Selected work, case studies and contact." />
   <meta name="theme-color" content="#08090E" />
+  <link rel="canonical" href="https://emran-portfolio.omrankhammash.workers.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Emran Khammash" />
+  <meta property="og:title" content="Emran Khammash — AI &amp; Automation Engineer" />
+  <meta property="og:description" content="AI systems, automations and web applications that make everyday work flow better. Selected work and case studies from Doha, Qatar." />
+  <meta property="og:url" content="https://emran-portfolio.omrankhammash.workers.dev/" />
+  <meta property="og:image" content="https://emran-portfolio.omrankhammash.workers.dev/social.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Emran Khammash, AI and automation engineer, framed portrait beside the headline" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Emran Khammash — AI &amp; Automation Engineer" />
+  <meta name="twitter:description" content="AI systems, automations and web applications that make everyday work flow better." />
+  <meta name="twitter:image" content="https://emran-portfolio.omrankhammash.workers.dev/social.jpg" />
   <link rel="preload" href="/fonts/outfit.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090E'/%3E%3Ccircle cx='23' cy='23' r='3.4' fill='%23F15B43'/%3E%3Cpath d='M8 9h10v3H11v3h6v3h-6v3h7v3H8z' fill='%23F5F2EE'/%3E%3C/svg%3E" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script>
     /* Decide motion mode before first paint: reduced-motion (or ?static) gets the plain stacked layout. */
     (function () {
       var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var st = /[?&]static\b/.test(location.search);
       document.documentElement.classList.add(rm || st ? 'rm' : 'anim');
+      // failsafe: an intro overlay can never outlive a broken script
+      setTimeout(function () { var i = document.getElementById('intro'); if (i) i.remove(); }, 9000);
     })();
   </script>
   <link rel="stylesheet" href="/src/style.css" />
@@ -108,18 +123,18 @@
         <div class="cap__glow" aria-hidden="true"></div>
         <div class="cap__head">
           <p class="eyebrow">What I build</p>
-          <h2 id="capTitle" class="display display--md">Connected thinking.<br /><span class="accent">Useful systems.</span></h2>
+          <h2 id="capTitle" class="display display--md">Connected thinking. <span class="accent">Useful systems.</span></h2>
         </div>
         <div class="cap__path" id="capPath">
           <svg viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <defs>
               <mask id="capMask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1520" height="700">
-                <path id="capReveal" d="M -20 270 C 260 480 440 80 740 250 S 1180 500 1460 150" fill="none" stroke="#fff" stroke-width="60" />
+                <path id="capReveal" d="M -20 330 C 60 330 90 440 187 440 C 337 440 383 160 533 160 C 683 160 757 440 907 440 C 1057 440 1103 160 1253 160 C 1360 160 1400 250 1460 250" fill="none" stroke="#fff" stroke-width="60" />
               </mask>
             </defs>
-            <path class="cap__track" id="capTrack" d="M -20 270 C 260 480 440 80 740 250 S 1180 500 1460 150" />
-            <path class="cap__dots" d="M -20 270 C 260 480 440 80 740 250 S 1180 500 1460 150" mask="url(#capMask)" />
-            <circle class="cap__head-dot" id="capHeadDot" r="7" cx="-20" cy="270" />
+            <path class="cap__track" id="capTrack" d="M -20 330 C 60 330 90 440 187 440 C 337 440 383 160 533 160 C 683 160 757 440 907 440 C 1057 440 1103 160 1253 160 C 1360 160 1400 250 1460 250" />
+            <path class="cap__dots" d="M -20 330 C 60 330 90 440 187 440 C 337 440 383 160 533 160 C 683 160 757 440 907 440 C 1057 440 1103 160 1253 160 C 1360 160 1400 250 1460 250" mask="url(#capMask)" />
+            <circle class="cap__head-dot" id="capHeadDot" r="7" cx="-20" cy="330" />
           </svg>
           <ol class="cap__cards" id="capCards"></ol>
         </div>
@@ -174,7 +189,7 @@
       <div class="contact__glow" aria-hidden="true"></div>
       <p class="eyebrow">Contact</p>
       <h2 id="contactTitle" class="contact__lead">Have a product, workflow or idea that needs <span class="accent">careful engineering?</span></h2>
-      <p class="contact__text">Send a short note about what you are building and what makes it difficult. I read every message and reply from Doha.</p>
+      <p class="contact__text">Send a short note about what you are building and what makes it difficult.</p>
       <div class="contact__actions">
         <a class="pill pill--solid pill--lg" id="mailLink" href="mailto:emrankhammash@gmail.com?subject=Project%20conversation">Email Emran</a>
         <button class="pill pill--lg" id="copyMail" type="button" aria-describedby="mailAddr">Copy email address</button>

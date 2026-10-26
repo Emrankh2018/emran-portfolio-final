@@ -1,0 +1,13 @@
+{
+  // Deployment candidate. NOT deployed. Review DEPLOY.md before running anything.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "emran-portfolio",
+  "account_id": "ce4cd8f4f43232d4b18dcd07b56eeaf1",
+  "compatibility_date": "2026-10-20",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    // /work/<slug> and unknown paths fall back to index.html; the page opens the matching case study.
+    "not_found_handling": "single-page-application"
+  }
+}

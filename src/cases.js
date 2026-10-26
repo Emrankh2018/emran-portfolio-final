@@ -116,10 +116,10 @@ export function initCases({ lenis }) {
       dlg.showModal();
       lenis && lenis.stop();
       document.documentElement.classList.add("case-open");
-      if (push) { history.pushState({ case: slug }, "", "#/work/" + slug); pushed = true; }
+      if (push) { history.pushState({ case: slug }, "", "/work/" + slug + location.search); pushed = true; }
       else pushed = false;
     } else {
-      history.replaceState({ case: slug }, "", "#/work/" + slug);
+      history.replaceState({ case: slug }, "", "/work/" + slug + location.search);
     }
     $("caseClose").focus({ preventScroll: true });
   }
@@ -137,7 +137,7 @@ export function initCases({ lenis }) {
   function requestClose() {
     if (!dlg.open) return;
     if (pushed) { pushed = false; history.back(); } // popstate handler hides it
-    else { history.replaceState(null, "", "#work"); hide(); }
+    else { history.replaceState(null, "", "/" + location.search + "#work"); hide(); }
   }
 
   $("caseClose").addEventListener("click", requestClose);
@@ -145,8 +145,9 @@ export function initCases({ lenis }) {
   dlg.addEventListener("click", (e) => { if (e.target === dlg) requestClose(); });
   for (const id of ["casePrev", "caseNext"]) $(id).addEventListener("click", (e) => open(e.currentTarget.dataset.slug, null));
 
+  // /work/<slug> is canonical (the original site used it too); #/work/<slug> from the earlier preview still works.
   const fromHash = () => {
-    const m = location.hash.match(/^#\/work\/([a-z-]+)$/);
+    const m = location.pathname.match(/^\/work\/([a-z-]+)\/?$/) || location.hash.match(/^#\/work\/([a-z-]+)$/);
     return m && bySlug[m[1]] ? m[1] : null;
   };
   window.addEventListener("popstate", () => {
