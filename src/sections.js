@@ -69,7 +69,7 @@ export function initSections({ animated, lenis, scrollToEl }) {
           <p class="status"><span class="dot" aria-hidden="true"></span>${esc(pick(p.badge))}</p>
           <div class="scene__actions">
             <button class="pill pill--solid" type="button" data-case="${p.slug}">${esc(t("scene.read"))} ${fwd}</button>
-            ${p.links[0] ? `<a class="pill" href="${p.links[0].url}" target="_blank" rel="noopener">${esc(pick(p.links[0].label))} ${ext}</a>` : `<span class="scene__local">${esc(t("scene.local"))}</span>`}
+            ${p.links[0] ? `<a class="pill" href="${p.links[0].url}" target="_blank" rel="noopener">${esc(pick(p.links[0].label))} ${ext}</a>` : ""}
           </div>
         </div>
         <div class="scene__media"><figure class="device"><img src="${p.images[0].src}" alt="${esc(pick(p.images[0].alt))}" loading="${i ? "lazy" : "eager"}" /></figure></div>

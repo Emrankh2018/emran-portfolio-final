@@ -43,6 +43,19 @@
 .work { position: relative; background: linear-gradient(to bottom, var(--midnight), #0b0709 30%, #0b0709 100%); }
 .work__intro { padding: 18vh var(--pad) 6vh; max-width: 980px; }
 .work__lede { margin-top: 18px; max-width: 36rem; color: rgba(245, 242, 238, .78); font-size: clamp(1rem, 1.2vw, 1.2rem); }
+.award {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  margin-inline: var(--pad);
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+.award .eyebrow { margin-block: 0 8px; }
+.award__text { max-width: 58ch; margin: 8px 0 0; color: rgba(245, 242, 238, .78); line-height: 1.6; }
 
 .show { position: relative; isolation: isolate; }
 .show__glow { --c: #c99a5b; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -58,7 +71,6 @@
 .scene__facts dd { margin: 0; font-size: .95rem; color: rgba(245, 242, 238, .85); line-height: 1.42; }
 .scene .stack { margin-bottom: 16px; }
 .scene__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
-.scene__local { font-size: .86rem; color: var(--rose); }
 .device { position: relative; margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(245, 242, 238, .18);
   box-shadow: 0 0 0 1px rgba(8, 9, 14, .7), 0 40px 100px rgba(0, 0, 0, .65), 0 0 120px color-mix(in srgb, var(--accent) 34%, transparent);
   transform: perspective(1600px) rotateY(-5deg) rotateX(1deg); }

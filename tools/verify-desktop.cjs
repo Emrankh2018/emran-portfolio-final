@@ -23,7 +23,7 @@ const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); 
     await p.click(".nav__cta"); await wait(2600); ck(L + "nav 'Let's talk' scrolls to Contact", (await cur()) === "Contact");
     await p.click(".foot__top"); await wait(2600); ck(L + "Back to top returns home", (await p.evaluate(() => scrollY)) < 5);
 
-    const slugs = ["top-vision", "pop-shelf", "sahra", "knightlight", "agentcheck", "datasentry"];
+    const slugs = ["forsa", "top-vision", "pop-shelf", "sahra", "knightlight", "agentcheck", "datasentry"];
     await p.click('.nav__links a[data-nav="work"]'); await wait(2500);
     for (const s of slugs) {
       await p.evaluate((s) => window.__cases.open(s, null), s); await wait(500);
@@ -38,7 +38,7 @@ const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); 
     ck(L + "scene button opens a case", await p.evaluate(() => document.getElementById("case").open));
     await p.click("#caseClose"); await wait(600);
     const foc = await p.evaluate(() => document.activeElement.getAttribute("data-case") || document.activeElement.textContent.trim().slice(0, 20));
-    ck(L + "closing restores focus to the opener", /top-vision|Read the case/.test(foc), foc);
+    ck(L + "closing restores focus to the Forsa opener", foc === "forsa", foc);
     await p.evaluate(() => __preview.lenis.scrollTo(document.getElementById("more").getBoundingClientRect().top + scrollY - 40, { immediate: true })); await wait(800);
     await p.click('.more [data-case="agentcheck"].pill'); await wait(600);
     await p.click("#caseNext"); await wait(400);
@@ -101,7 +101,7 @@ const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); 
     await p.evaluate(() => __preview.go("work")); await wait(2300);
     await p.evaluate(() => { const st = __preview.sec.triggers.show; __preview.lenis.scrollTo(st.start + 3, { immediate: true }); }); await wait(1400);
     await p.focus('.rail__item[data-scene="1"]'); await p.keyboard.press("Enter"); await wait(2200);
-    ck(L + "keyboard Enter on the POP Shelf selector shows POP Shelf", await p.evaluate(() => document.querySelector(".rail__item.is-active")?.textContent === "POP Shelf" && !document.querySelector('.scene[data-i="1"]').inert));
+    ck(L + "keyboard Enter on the Top Vision selector shows Top Vision", await p.evaluate(() => document.querySelector(".rail__item.is-active")?.textContent === "Top Vision" && !document.querySelector('.scene[data-slug="top-vision"]').inert));
     await p.focus('.rail__item[data-scene="2"]'); await p.click('.rail__item[data-scene="2"]'); await wait(2200);
     ck(L + "clicking the Sahra selector shows Sahra", await p.evaluate(() => document.querySelector(".rail__item.is-active")?.textContent === "Sahra"));
     // clicking navigation while a previous navigation is still moving
@@ -122,6 +122,7 @@ const results = []; const ck = (n, ok, d = "") => { results.push({ n, ok, d }); 
     ck(L + "no internal/prototype wording on the page", !/dated delivery evidence|redesign preview|prototype boundary|prototype-/i.test(text));
     const ext = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="http"]')].map((a) => a.href))]);
     const allowed = ["https://github.com/Emrankh2018", "https://topvisionqa.com/", "https://movie-night-engine-beta.pages.dev/", "https://knightlight.omrankhammash.workers.dev/", "https://github.com/Emrankh2018/agentcheck", "https://github.com/Emrankh2018/datasentry"];
+    allowed.push("https://alarab.qa/article/16/11/2026/%D9%82%D8%B7%D8%B1-%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9-%D8%AA%D9%83%D8%B1%D9%85-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%8A%D9%86-%D9%81%D9%8A-%D9%87%D8%A7%D9%83%D8%A7%D8%AB%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D8%B9");
     ck(L + "external links are exactly the approved public destinations", ext.every((u) => allowed.includes(u)), ext.join(" "));
     ck(L + "external links open safely (rel=noopener)", await p.evaluate(() => [...document.querySelectorAll('a[target="_blank"]')].every((a) => /noopener/.test(a.rel))));
     const hrefs = await p.evaluate(() => ({ mail: document.getElementById("mailLink").getAttribute("href"), gh: [...document.querySelectorAll('a[href^="https://github.com"]')].map((a) => a.href) }));

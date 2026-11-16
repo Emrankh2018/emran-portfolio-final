@@ -9,6 +9,38 @@ export const GITHUB = "https://github.com/Emrankh2018";
 
 export const projects = [
   {
+    slug: "forsa",
+    name: T("Forsa", "فرصة"),
+    kind: "product",
+    category: T("Social impact · Career experience", "أثر مجتمعي · خبرة مهنية"),
+    line: T("A first work experience through real projects.", "أول خبرة مهنية عبر مشاريع حقيقية."),
+    badge: T("First place · Volunteer Hackathon", "المركز الأول · هاكاثون التطوع"),
+    status: T("Platform in development · screenshots use sample data", "المنصة قيد التطوير · الصور تعرض بيانات توضيحية"),
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    accent: "#c25b77",
+    images: [
+      { src: "/work/forsa-home.webp", label: T("Homepage", "الصفحة الرئيسية"), rtl: true, alt: T("Forsa’s Arabic homepage introducing the platform and its first-project model", "صفحة فرصة الرئيسية، وتعرّف بالمنصة وكيف يبدأ المشاركون مشروعهم الأول") },
+      { src: "/work/forsa-project.webp", label: T("Project brief", "تفاصيل المشروع"), rtl: true, alt: T("An example Forsa project brief with deliverables and a review timeline", "مثال على صفحة مشروع في فرصة توضّح المطلوب تسليمه ومواعيد المراجعة") },
+      { src: "/work/forsa-workshops.webp", label: T("Workshops", "الورش"), rtl: true, alt: T("Forsa’s workshop directory with sample career preparation sessions", "دليل الورش في فرصة، وفيه أمثلة على ورش الاستعداد لسوق العمل") },
+    ],
+    problem: T(
+      "Early-career talent often needs work experience to get a first opportunity. Forsa gives companies a way to offer a project that helps someone earn that experience.",
+      "يحتاج الشباب في بداية مسيرتهم إلى خبرة حتى يحصلوا على فرصتهم الأولى. تتيح فرصة للشركات طرح مشاريع تساعدهم على اكتساب هذه الخبرة."),
+    role: T(
+      "I designed and developed the Arabic-first web platform, including the project flow our team demonstrated.",
+      "صمّمت وطوّرت المنصة بواجهة عربية، بما في ذلك تجربة العمل على المشاريع التي عرضها فريقنا."),
+    solution: T(
+      "Built an Arabic, right-to-left experience with project listings, briefs, a workshop directory and separate entry points for participants and companies.",
+      "بنيت تجربة عربية من اليمين إلى اليسار، تشمل قائمة المشاريع وتفاصيلها ودليل الورش، مع مسارات واضحة للمشاركين والشركات."),
+    decision: T(
+      "Structured each brief around what to deliver, when it is due and how the company will review it, so participants can judge the project before committing.",
+      "نظّمت صفحة كل مشروع حول المطلوب تسليمه وموعده وطريقة مراجعته، حتى يختار المشارك مشروعه وهو يعرف ما يُنتظر منه."),
+    result: T(
+      "Our team presented Forsa and won first place at Qatar Charity’s third Volunteer Hackathon in November 2026.",
+      "عرض فريقنا مبادرة فرصة وفاز بالمركز الأول في النسخة الثالثة من هاكاثون التطوع التابع لقطر الخيرية في نوفمبر ٢٠٢٦."),
+    links: [],
+  },
+  {
     slug: "top-vision",
     name: T("Top Vision", "توب فيجن", 1),
     kind: "client",
@@ -192,7 +224,7 @@ export const projects = [
   },
 ];
 
-export const showcase = ["top-vision", "pop-shelf", "sahra"];
+export const showcase = ["forsa", "top-vision", "sahra"];
 export const index = ["knightlight", "agentcheck", "datasentry"];
 
 export const experiments = [
@@ -258,7 +290,7 @@ export const capabilities = [
     tag: T("Web products & commerce", "منتجات الويب والتجارة"),
     title: T("Storefronts that run on solid ground", "متاجر تقوم على أساس متين"),
     text: T("Bilingual shops, admin tools and checkout flows, built with the data and operations behind them in mind.", "متاجر بالعربية والإنجليزية، وأدوات إدارة، وخطوات واضحة لإتمام الطلب، مع مراعاة إدارة البيانات ومتطلبات التشغيل."),
-    proof: [["case", "top-vision"], ["case", "pop-shelf"], ["case", "sahra"]],
+    proof: [["case", "top-vision"], ["case", "forsa"], ["case", "sahra"]],
   },
   {
     tag: T("AI tools & assistants", "أدوات ومساعدات الذكاء الاصطناعي"),
@@ -282,7 +314,7 @@ export const capabilities = [
 
 export const approach = [
   { title: T("Understand the problem", "فهم المشكلة"), text: T("Start with the people, the workflow and what a useful outcome looks like. Define the problem before choosing tools.", "أبدأ بالأشخاص وسير العمل والنتيجة المفيدة لهم. أحدد المشكلة قبل اختيار الأدوات.", 1), practice: T("Top Vision: bilingual shoppers, shop administrators, and the data that had to survive a move.", "توب فيجن: تجربة تسوق بالعربية والإنجليزية، وأدوات لإدارة المتجر، ونقل البيانات دون فقدانها."), slug: "top-vision" },
-  { title: T("Design the experience", "تصميم التجربة"), text: T("Map the smallest useful system. Make boundaries, data flow and trade-offs explicit before implementation.", "أرسم أبسط نظام يحقق الهدف، وأوضح حدوده وتدفق البيانات والمفاضلات قبل التنفيذ.", 1), practice: T("Sahra: eligibility separated from ranking before any interface polish.", "سهرة: فصل شروط اختيار الأفلام عن طريقة ترتيب الاقتراحات، قبل تحسين الواجهة."), slug: "sahra" },
-  { title: T("Build and integrate", "البناء والتكامل"), text: T("Connect the pieces into a working product, kept focused, readable and maintainable.", "أربط الأجزاء في منتج يعمل، بتنفيذ مركز وكود واضح يسهل فهمه وصيانته.", 1), practice: T("POP Shelf: server-owned prices and a single-transaction checkout.", "POP Shelf: أسعار يحددها الخادم، وإتمام طلب في معاملة واحدة."), slug: "pop-shelf" },
+  { title: T("Design the experience", "تصميم التجربة"), text: T("Map the smallest useful system. Make boundaries, data flow and trade-offs explicit before implementation.", "أرسم أبسط نظام يحقق الهدف، وأوضح حدوده وتدفق البيانات والمفاضلات قبل التنفيذ.", 1), practice: T("Forsa gave participants and companies distinct paths into the same project workflow.", "في فرصة، صمّمت مسارين للمشاركين والشركات يلتقيان عند العمل على المشروع."), slug: "forsa" },
+  { title: T("Build and integrate", "البناء والتكامل"), text: T("Connect the pieces into a working product, kept focused, readable and maintainable.", "أربط الأجزاء في منتج يعمل، بتنفيذ مركز وكود واضح يسهل فهمه وصيانته.", 1), practice: T("Sahra uses catalog data to filter and rank films for a shortlist.", "تستخدم سهرة بيانات الكتالوج لتصفية الأفلام وترتيبها في قائمة قصيرة."), slug: "sahra" },
   { title: T("Test and refine", "الاختبار والتحسين"), text: T("Test decisions against real behaviour, check the edge cases and write down what is still uncertain.", "أختبر القرارات على سلوك فعلي. أفحص الحالات الطرفية وتجربة الاستخدام، وأوثق ما لم يُحسم بعد.", 1), practice: T("DataSentry: adversarial CSV fixtures, and a release held until export checks pass.", "DataSentry: اختبارات بملفات CSV تتضمن حالات صعبة، وتأجيل الإصدار إلى حين التحقق من تصدير التقارير."), slug: "datasentry" },
 ];

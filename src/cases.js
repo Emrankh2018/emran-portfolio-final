@@ -98,7 +98,7 @@ export function initCases({ lenis }) {
     $("caseStack").innerHTML = p.stack.map((s) => `<li>${esc(pick(s))}</li>`).join("");
     $("caseLinks").innerHTML = p.links.length
       ? p.links.map((l) => `<a class="pill pill--solid" href="${l.url}" target="_blank" rel="noopener">${esc(pick(l.label))} ${arr("↗")}</a>`).join("")
-      : `<p class="case__note">${esc(t("case.noLink"))}</p>`;
+      : p.video ? `<p class="case__note">${esc(t("case.noLink"))}</p>` : "";
     const tabs = $("caseTabs");
     const items = itemsOf(p);
     tabs.hidden = items.length < 2;
